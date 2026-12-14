@@ -23,7 +23,7 @@ From this directory, run `py -3.12 -m http.server 8765 --bind 127.0.0.1` (or any
 
 The page is a summary focused on reaching the hosts directly. The owner generally rents in winter. Keep the description short and the selected extras interesting: the television, fireplace, foosball, piano, game console and children's books and toys. Omit routine toiletries, heating and the full amenities catalog. Preserve the photo gallery and map. Do not add advertised rates or negotiation language.
 
-The fuller listing and reviews remain on Airbnb. The website links there for additional details. The public map shows the neighbourhood, not the exact home address.
+The fuller listing and reviews remain on Airbnb. The website links there for additional details. The public map is centered on the general Mooney’s Bay / Riverside Park neighbourhood and spans approximately 2.2 × 2.4 km. Its center is a neighbourhood reference rather than the property location. No property marker, full postal code, street address or exact home coordinates are published. Do not replace this neighbourhood view with a postal-code pin.
 
 ## Contact and privacy
 

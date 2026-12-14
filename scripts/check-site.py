@@ -4,12 +4,13 @@ import json
 import re
 from pathlib import Path
 import xml.etree.ElementTree as ET
+from urllib.parse import parse_qs, urlsplit
 
 ROOT=Path(__file__).resolve().parents[1]
 class Check(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.ids=set(); self.anchors=[]; self.local=[]; self.forms=[]
+        self.ids=set(); self.anchors=[]; self.local=[]; self.forms=[]; self.maps=[]
     def handle_starttag(self,tag,attributes):
         a=dict(attributes)
         if 'id' in a:
@@ -17,6 +18,7 @@ class Check(HTMLParser):
             self.ids.add(a['id'])
         if tag=='img': assert 'alt' in a, 'Missing image alt attribute'
         if tag=='form': self.forms.append(a)
+        if tag=='iframe' and 'openstreetmap.org' in a.get('src',''): self.maps.append(a['src'])
         for key in ['src','href']:
             value=a.get(key,'')
             if value.startswith('#') and len(value)>1: self.anchors.append(value[1:])
@@ -48,6 +50,12 @@ for field in ['description','home_note','neighborhood','hosts']:
     text=PlainText(); text.feed(match.group(1))
     assert ' '.join(''.join(text.parts).split())==' '.join(summary[field].split()), f'Summary differs from approved content: {field}'
 assert 'openstreetmap.org/export/embed.html' in html
+assert len(parser.maps)==1
+map_query=parse_qs(urlsplit(parser.maps[0]).query)
+assert 'marker' not in map_query, 'Do not pinpoint the home'
+west,south,east,north=map(float,map_query['bbox'][0].split(','))
+assert east-west>=.025 and north-south>=.02, 'Keep the public map at neighbourhood scale'
+assert 'postalCode' not in html, 'Do not publish a full postcode in structured data'
 assert 'amenities-dialog' not in html
 ET.parse(ROOT/'sitemap.xml')
 assert (ROOT/'.nojekyll').is_file()
