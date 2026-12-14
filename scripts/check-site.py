@@ -80,7 +80,7 @@ ET.parse(ROOT/'sitemap.xml')
 assert (ROOT/'.nojekyll').is_file()
 assert 'Registration Details' not in html
 assert 'ottawa oasis' not in html and html.count('>Ottawa Oasis<span') == 2
-assert 'STR-830-322' in html.split('<body>')[1] and 'Maximum 9 overnight guests' in html
+assert 'Maximum 9 overnight guests' in html
 assert 'facebook.com/' not in html
 assert f'<title>{summary["title"]}</title>' in html and f'<h1>{summary["title"]}</h1>' in html
 assert f'property="og:title" content="{summary["title"]}"' in html
@@ -95,4 +95,4 @@ assert not re.search(r'[\w.+-]+@[\w.-]+\.[a-z]{2,}',sources,re.I), 'Remove liter
 assert not re.search(r'(?<!\d)(?:\+?1[ .-]?)?\(?[2-9]\d{2}\)?[ .-]?[2-9]\d{2}[ .-]?\d{4}(?!\d)',sources), 'Remove literal phone numbers'
 assert not re.search(r'facebook\.com/[a-zA-Z0-9.]',sources), 'Keep the profile behind the reveal button'
 assert 'atob(' not in sources
-print(f'PASS: concise summary, six highlights, removed excluded copy, {len(parser.ids)} unique IDs, anchors, assets, form-free contact, 31 photos, map, sitemap and permit.')
+print(f'PASS: concise summary, six highlights, removed excluded copy, {len(parser.ids)} unique IDs, anchors, assets, form-free contact, 31 photos, map and sitemap.')

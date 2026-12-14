@@ -60,6 +60,6 @@ Development interaction checks cover gallery navigation and wrapping, nested dia
 
 `scripts/import-photos.py` uses an owner-fetched public listing HTML saved locally as `.local/listing.html`. `scripts/prepare-data.py` uses that photo index and the selected highlights in `content/summary.json`. These are optional owner maintenance helpers; they are not needed to serve the site. Raw listing responses and QA dependencies stay in ignored `.local/` and are never published to the repository.
 
-Property facts come from Airbnb listing `22389523` and the owner-supplied expanded amenities saved November 27, 2026. Host permit: `STR-830-322`; maximum nine overnight guests. Confirm any changes with the owners before updating the page. Photographs remain the property of their respective rights holders; no open-source licence is granted for them.
+Property facts come from Airbnb listing `22389523` and the owner-supplied expanded amenities saved November 27, 2026. Maximum nine overnight guests. Confirm any changes with the owners before updating the page. Photographs remain the property of their respective rights holders; no open-source licence is granted for them.
 
 The main description, space, guest access, neighbourhood and bio were compared with the public Airbnb page on December 14, 2026. Getting around and additional rules come from the expanded listing response saved that day in ignored local files. Routine amenities and Airbnb-generated summaries are separate from the host-written text and stay out of the narrative.
