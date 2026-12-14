@@ -186,14 +186,12 @@ document.querySelector("#back-gallery").addEventListener("click", () => {
   openGallery();
 });
 
-const stayForm = document.querySelector("#stay-form");
-const inquiryForm = document.querySelector("#inquiry-form");
-const inquiryDialog = document.querySelector("#inquiry-dialog");
-const contactTrap = () => inquiryForm.elements.website.value;
+const contactDialog = document.querySelector("#contact-dialog");
+const contactTrap = contactDialog.querySelector('[name="website"]');
 const revealButton = document.querySelector("#reveal-contact");
 const contactLinks = document.querySelector("#contact-links");
 const contactMessage = document.querySelector("#contact-error");
-const copyStatus = document.querySelector("#copy-status");
+
 let dialogSession = 0;
 
 async function revealContact(event) {
@@ -201,14 +199,16 @@ async function revealContact(event) {
   revealButton.disabled = true;
   contactMessage.textContent = "";
   try {
-    const { email, phone } = await contactGate.details(event, contactTrap());
-    if (!inquiryDialog.open || session !== dialogSession) return;
+    const { email, phone } = await contactGate.details(event, contactTrap.value);
+    if (!contactDialog.open || session !== dialogSession) return;
     const mail = document.createElement("a");
     mail.href = `mailto:${email}`;
     mail.textContent = email;
+    mail.setAttribute("aria-label", "Email us at " + email);
     const call = document.createElement("a");
     call.href = `tel:${phone}`;
     call.textContent = phone.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, "($1) $2-$3");
+    call.setAttribute("aria-label", "Call us at " + call.textContent);
     contactLinks.replaceChildren(mail, call);
     revealButton.hidden = true;
     mail.focus({ preventScroll: true });
@@ -225,133 +225,16 @@ function contactError(error) {
     ? error.message
     : "Contact details couldn’t load. Please try again, or contact us through the Airbnb link.";
 }
-function localDate(date = new Date()) {
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-}
-function nextDay(date) {
-  const d = new Date(`${date}T12:00:00`);
-  d.setDate(d.getDate() + 1);
-  return localDate(d);
-}
-function syncDates(form) {
-  const checkin = form.elements.checkin,
-    checkout = form.elements.checkout;
-  checkin.min = localDate();
-  checkout.min = checkin.value ? nextDay(checkin.value) : nextDay(localDate());
-  if (checkin.value && checkout.value && checkout.value <= checkin.value)
-    checkout.value = "";
-}
-[stayForm, inquiryForm].forEach((form) => {
-  syncDates(form);
-  form.elements.checkin.addEventListener("change", () => syncDates(form));
-});
-function showInquiry(values) {
-  if (values)
-    ["checkin", "checkout", "guests"].forEach((key) => {
-      if (values[key]) inquiryForm.elements[key].value = values[key];
-    });
-  syncDates(inquiryForm);
-  inquiryForm.hidden = false;
-  document.querySelector("#email-ready").hidden = true;
-  document.querySelector("#form-error").textContent = "";
-  openDialog(inquiryDialog);
-}
-document.querySelectorAll("[data-inquire]").forEach((button) =>
-  button.addEventListener("click", (event) => {
-    showInquiry(Object.fromEntries(new FormData(stayForm)));
-    if (button.hasAttribute("data-direct")) revealContact(event);
-  }),
-);
-stayForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  showInquiry(Object.fromEntries(new FormData(stayForm)));
-});
-const prettyDate = (value) =>
-  new Intl.DateTimeFormat("en-CA", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  }).format(new Date(`${value}T12:00:00`));
-let preparedInquiry = "";
-inquiryForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const values = Object.fromEntries(new FormData(inquiryForm));
-  const error = document.querySelector("#form-error");
-  const guests = Number(values.guests);
-  if (
-    values.checkin < localDate() ||
-    values.checkout <= values.checkin ||
-    !Number.isInteger(guests) ||
-    guests < 1 ||
-    guests > 9 ||
-    !values.name.trim()
-  ) {
-    error.textContent =
-      "Please enter your name, future travel dates and 1–9 guests. Checkout must be after check-in.";
-    return;
-  }
-  error.textContent = "";
-  const button = inquiryForm.querySelector('button[type="submit"]');
-  button.disabled = true;
-  const session = dialogSession;
-  let address;
-  try {
-    // Check the initiating event before the first asynchronous operation.
-    address = (await contactGate.details(e, contactTrap())).email;
-  } catch (failure) {
-    if (session === dialogSession) error.textContent = contactError(failure);
-    return;
-  } finally {
-    button.disabled = false;
-  }
-  if (!inquiryDialog.open || session !== dialogSession) return;
-  const from = prettyDate(values.checkin),
-    to = prettyDate(values.checkout);
-  const subject = `Ottawa Oasis inquiry: ${values.checkin} to ${values.checkout}`;
-  preparedInquiry = `Hello,\n\nI’m interested in staying at Ottawa Oasis.\n\nName: ${values.name.trim()}\nCheck-in: ${from}\nCheckout: ${to}\nGuests: ${guests}\n\n${values.message.trim() ? values.message.trim() + "\n\n" : ""}Could you please confirm availability and send a quote, including all fees and taxes, along with the booking and cancellation terms?\n\nThank you,\n${values.name.trim()}`;
-  document.querySelector("#open-email").href =
-    `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(preparedInquiry)}`;
-  document.querySelector("#inquiry-summary").textContent =
-    `${from} to ${to} · ${guests} ${guests === 1 ? "guest" : "guests"}. Open your email app to review and send your inquiry.`;
-  inquiryForm.hidden = true;
-  document.querySelector("#email-ready").hidden = false;
-  document.querySelector("#open-email").focus();
-});
-document.querySelector("#copy-inquiry").addEventListener("click", async (event) => {
-  const session = dialogSession;
-  let text;
-  try {
-    const { email } = await contactGate.details(event, contactTrap());
-    if (!inquiryDialog.open || session !== dialogSession || !preparedInquiry) return;
-    text = `To: ${email}\n\n${preparedInquiry}`;
-    await navigator.clipboard.writeText(text);
-    if (session === dialogSession) copyStatus.textContent = "Inquiry and email address copied.";
-  } catch (error) {
-    if (session !== dialogSession || !inquiryDialog.open) return;
-    copyStatus.textContent = text
-      ? `Select and copy the text below.\n\n${text}`
-      : contactError(error);
-  }
-});
 
-function clearDraft() {
-  document.querySelector("#open-email").removeAttribute("href");
-  document.querySelector("#inquiry-summary").textContent = "";
-  copyStatus.textContent = "";
-  preparedInquiry = "";
-}
-document.querySelector("#edit-inquiry").addEventListener("click", () => {
-  clearDraft();
-  inquiryForm.hidden = false;
-  document.querySelector("#email-ready").hidden = true;
-  inquiryForm.elements.name.focus();
+document.querySelectorAll("[data-inquire]").forEach((button) => {
+  button.addEventListener("click", () => openDialog(contactDialog));
 });
-inquiryDialog.addEventListener("close", () => {
+contactDialog.addEventListener("close", () => {
   dialogSession++;
   contactLinks.replaceChildren();
   contactMessage.textContent = "";
   revealButton.hidden = false;
-  clearDraft();
+  contactTrap.value = "";
 });
 document
   .querySelector("#privacy")

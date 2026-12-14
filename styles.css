@@ -25,18 +25,12 @@ body {
 body.modal-open {
   overflow: hidden;
 }
-button,
-input,
-textarea,
-select {
+button {
   font: inherit;
   color: inherit;
 }
 button,
-a,
-input,
-select,
-textarea {
+a {
   -webkit-tap-highlight-color: transparent;
 }
 button {
@@ -88,12 +82,6 @@ a:focus-visible,
 summary:focus-visible {
   outline: 3px solid #237b8c;
   outline-offset: 5px;
-}
-input:focus,
-textarea:focus,
-select:focus {
-  outline: 2px solid #237b8c;
-  outline-offset: -2px;
 }
 .wrap {
   width: min(var(--max), calc(100% - 96px));
@@ -288,10 +276,15 @@ select:focus {
   font-weight: 600;
   font-size: 0.875rem;
 }
-.section-nav a {
+.section-nav button {
+  padding: 0;
+}
+.section-nav a,
+.section-nav button {
   position: relative;
 }
-.section-nav a:hover:after {
+.section-nav a:hover:after,
+.section-nav button:hover:after {
   content: "";
   position: absolute;
   height: 2px;
@@ -474,55 +467,6 @@ details[open] > summary::after {
   margin: 14px 0 23px;
   line-height: 1.6;
 }
-.date-fields {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border: 1px solid #aaa;
-  border-radius: 9px 9px 0 0;
-  overflow: hidden;
-}
-.date-fields label {
-  padding: 10px 10px 8px;
-  min-width: 0;
-  font-size: 0.625rem;
-  font-weight: 700;
-  letter-spacing: 0.25px;
-  cursor: pointer;
-}
-.date-fields label + label {
-  border-left: 1px solid #aaa;
-}
-.date-fields input {
-  font-size: 0.8125rem;
-  font-weight: 400;
-  width: 100%;
-  border: 0;
-  background: transparent;
-  display: block;
-  min-height: 27px;
-  padding: 3px 0;
-  letter-spacing: -0.3px;
-  min-width: 0;
-}
-.guest-field {
-  display: block;
-  padding: 10px 12px;
-  border: 1px solid #aaa;
-  border-top: 0;
-  border-radius: 0 0 9px 9px;
-  font-weight: 700;
-  font-size: 0.625rem;
-  letter-spacing: 0.25px;
-}
-.guest-field select {
-  display: block;
-  border: 0;
-  background-color: transparent;
-  padding: 3px 26px 3px 0;
-  width: 100%;
-  font-weight: 400;
-  font-size: 0.875rem;
-}
 .primary-button {
   display: inline-flex;
   align-items: center;
@@ -548,19 +492,14 @@ details[open] > summary::after {
   width: 19px;
   height: 19px;
 }
-.inquiry-card .primary-button {
+.inquiry-card .primary-button,
+#reveal-contact {
   width: 100%;
-  margin-top: 17px;
 }
 .card-divider {
   height: 1px;
   background: var(--line);
   margin: 21px 0;
-}
-.quick-contact {
-  display: flex;
-  margin: 16px auto 0;
-  min-height: 36px;
 }
 .airbnb-link {
   font-size: 0.8125rem;
@@ -623,12 +562,6 @@ details[open] > summary::after {
   font-size: 0.875rem;
   padding-bottom: 10px;
   border-bottom: 1px solid #efefef;
-}
-.fine-print {
-  font-size: 0.75rem;
-  color: var(--muted);
-  line-height: 1.5;
-  margin-top: 16px;
 }
 .location-section {
   display: grid;
@@ -974,108 +907,32 @@ dialog::backdrop {
   font-size: 0.8125rem;
   margin-top: 2px;
 }
-.direct-contact {
-  margin-bottom: 20px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
+#contact-dialog {
+  width: min(420px, 92vw);
 }
-#reveal-contact,
-#contact-links a {
-  display: flex;
-  width: fit-content;
-  align-items: center;
-  min-height: 44px;
-  text-align: left;
-  overflow-wrap: anywhere;
-  font-weight: 600;
-  color: var(--coral-dark);
+#contact-dialog .dialog-header {
+  padding: 12px 18px 12px 26px;
+  min-height: 0;
 }
-#contact-error:not(:empty) {
-  margin-top: 10px;
-  color: #b52440;
+#contact-dialog .dialog-body {
+  padding: 22px 26px 26px;
 }
-#copy-status:not(:empty) {
-  margin-top: 16px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.dialog-intro {
-  font-size: 0.9375rem;
-  color: var(--muted);
-  margin-bottom: 22px;
-}
-#inquiry-form label {
-  display: block;
-  font-size: 0.875rem;
-  font-weight: 600;
+#contact-intro {
   margin-bottom: 18px;
 }
-#inquiry-form input,
-#inquiry-form textarea,
-#inquiry-form select {
-  display: block;
-  width: 100%;
-  margin-top: 7px;
-  border: 1px solid #aaa;
-  border-radius: 8px;
-  padding: 12px;
-  background: #fff;
-  min-height: 48px;
-  min-width: 0;
-  font-size: 1rem;
-  font-weight: 400;
-}
-textarea {
-  resize: vertical;
-}
-.form-date-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-select {
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23222' stroke-width='2'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  padding-right: 32px !important;
-}
-.guest-field select {
-  background-position: right 0 center;
-}
-.form-error {
-  color: #b52440;
-  font-size: 0.875rem;
-  margin-bottom: 13px;
-}
-#inquiry-form .primary-button {
-  width: 100%;
-}
-.ready-icon {
+#contact-links a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  width: fit-content;
   color: var(--coral-dark);
-  margin: 8px 0 15px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
 }
-.ready-icon .icon {
-  width: 38px;
-  height: 38px;
-}
-#email-ready h3 {
-  font-size: 1.4rem;
-}
-#email-ready > p {
-  font-size: 0.9375rem;
+#contact-error:not(:empty) {
   margin-top: 12px;
-}
-#email-ready > .primary-button,
-#email-ready > .outline-button {
-  width: 100%;
-  margin-top: 20px;
-}
-#email-ready > .outline-button {
-  margin-top: 10px;
-}
-#edit-inquiry {
-  margin-top: 13px;
+  color: #b52440;
 }
 #privacy-dialog .dialog-body {
   font-size: 0.9375rem;
@@ -1168,16 +1025,6 @@ select {
   }
   .inquiry-card h2 {
     font-size: 1.55rem;
-  }
-  .date-fields {
-    grid-template-columns: 1fr;
-  }
-  .date-fields label + label {
-    border-left: 0;
-    border-top: 1px solid #aaa;
-  }
-  .date-fields input {
-    font-size: 0.875rem;
   }
   .intro h2 {
     font-size: 1.3rem;
@@ -1560,28 +1407,6 @@ select {
   .dialog-body {
     padding: 22px 21px 25px;
   }
-  .form-date-row {
-    gap: 12px;
-  }
-  #inquiry-form input[type="date"] {
-    font-size: 0.875rem;
-    padding: 12px 7px;
-  }
-  #inquiry-form label {
-    font-size: 0.8125rem;
-  }
-  .inquiry-dialog .dialog-header h2 {
-    font-size: 1rem;
-  }
-  .inquiry-dialog .dialog-body {
-    padding-inline: 22px;
-  }
-  .inquiry-dialog .primary-button {
-    font-size: 0.9375rem;
-  }
-  .inquiry-dialog .outline-button {
-    font-size: 0.875rem;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   :root {
@@ -1592,7 +1417,6 @@ select {
   }
 }
 
-/* Keep booking dates and field labels readable at compact sizes. */
 .about h3 {
   margin-top: 26px;
 }
@@ -1624,17 +1448,6 @@ select {
   font-size: clamp(1.75rem, 3vw, 2.15rem);
   letter-spacing: -.8px;
   text-wrap: balance;
-}
-.date-fields label,
-.guest-field {
-  font-size: 0.875rem;
-  letter-spacing: 0;
-}
-.date-fields input {
-  font-size: 0.875rem;
-}
-.guest-field select {
-  font-size: 1rem;
 }
 .stay-basics {
   display: flex;

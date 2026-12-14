@@ -26,8 +26,8 @@
   <header class="site-header">
     <div class="header-inner wrap">
       <a class="brand" href="#" aria-label="Ottawa Oasis home"><svg class="brand-mark" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 5c-7 9-14 16-14 23a14 14 0 0 0 28 0C36 21 29 14 22 5Z" stroke="currentColor" stroke-width="2.7"/><path d="M12 27c4-4 6 4 10 0s6 4 10 0M14 33c3-3 5 3 8 0s5 3 8 0" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span>ottawa oasis<span class="brand-sub">Ottawa, Ontario</span></span></a>
-      <nav class="header-nav" aria-label="Main navigation"><a href="#space">Our home</a><a href="#location">Our neighbourhood</a><a href="#contact">Contact us</a></nav>
-      <button class="header-contact" data-inquire>Plan your stay <span data-icon="message"></span></button>
+      <nav class="header-nav" aria-label="Main navigation"><a href="#space">Our home</a><a href="#location">Our neighbourhood</a></nav>
+      <button class="header-contact" data-inquire aria-haspopup="dialog" aria-controls="contact-dialog">Contact us <span data-icon="message"></span></button>
     </div>
   </header>
 
@@ -46,7 +46,7 @@
       <button class="all-photos" id="all-photos"><span data-icon="grid"></span>Show all 31 photos</button>
     </section>
 
-    <nav class="section-nav" aria-label="On this page"><a href="#space">Our home</a><a href="#amenities">A few extras</a><a href="#location">Location</a><a href="#contact">Contact us</a></nav>
+    <nav class="section-nav" aria-label="On this page"><a href="#space">Our home</a><a href="#amenities">A few extras</a><a href="#location">Location</a><button data-inquire aria-haspopup="dialog" aria-controls="contact-dialog">Contact us</button></nav>
 
     <div class="listing-layout">
       <div class="listing-content">
@@ -61,12 +61,11 @@
         <section class="section" id="amenities"><h2>A few extras</h2><div class="amenity-grid"><div data-highlight="tv"><span data-icon="tv"></span>75-inch TV &amp; streaming</div><div data-highlight="fire"><span data-icon="fire"></span>Wood-burning fireplace</div><div data-highlight="game"><span data-icon="game"></span>Foosball</div><div data-highlight="piano"><span data-icon="piano"></span>Piano</div><div data-highlight="game"><span data-icon="game"></span>Game console</div><div data-highlight="family"><span data-icon="family"></span>Children’s books &amp; toys</div></div></section>
       </div>
 
-      <aside class="inquiry-aside" aria-label="Plan your stay">
+      <aside class="inquiry-aside" aria-label="Contact us">
         <div class="inquiry-card">
-          <h2>Talk to us</h2>
-          <p class="card-description">Have dates in mind? Let us know when you’d like to stay.</p>
-          <form id="stay-form" method="dialog"><div class="date-fields"><label>CHECK-IN<input type="date" name="checkin" required aria-label="Check-in date"></label><label>CHECKOUT<input type="date" name="checkout" required aria-label="Checkout date"></label></div><label class="guest-field">GUESTS<select name="guests" aria-label="Number of guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option><option value="9">9 guests</option></select></label><button class="primary-button" type="submit">Ask about availability <span data-icon="message"></span></button></form>
-          <button class="text-button quick-contact" data-inquire data-direct>Show our email and phone number</button>
+          <h2>Thinking of staying with us?</h2>
+          <p class="card-description">Ask us about availability or anything you’d like to know about our home.</p>
+          <button class="primary-button" data-inquire aria-haspopup="dialog" aria-controls="contact-dialog">Contact us <span data-icon="message"></span></button>
           <div class="card-divider"></div>
           <a class="airbnb-link" href="https://www.airbnb.com/rooms/22389523" target="_blank" rel="noopener">Also find our home on Airbnb <span data-icon="external"></span></a>
         </div>
@@ -76,25 +75,33 @@
     <section class="location-section section" id="location"><div class="location-copy"><h2>Our neighbourhood</h2><p>Ottawa, Ontario, Canada</p><p data-summary-text="neighborhood">We live on a quiet crescent with very little traffic. You can walk to Mooney’s Bay Park, and the shops at South Keys are about a five-minute drive away.</p><a class="text-button" href="https://www.google.com/maps/search/?api=1&amp;query=Mooney%27s+Bay+Park+Ottawa+Ontario" target="_blank" rel="noopener"><span data-icon="pin"></span>Explore Mooney’s Bay <span data-icon="external"></span></a></div><div class="neighbourhood-map"><iframe title="Approximate Mooney’s Bay and Riverside Park neighbourhood; exact location not shown" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-75.700%2C45.357%2C-75.672%2C45.379&amp;layer=mapnik"></iframe><div class="map-label"><span data-icon="pin"></span><div><strong>Mooney’s Bay / Riverside Park</strong><span>Approximate area · exact location not shown</span></div></div></div></section>
 
     <section class="contact-section section" id="contact">
-      <div><h2>Talk to us</h2><p data-summary-text="contact">Wondering if our home will work for your group? Give us a call or send us an email. We’re happy to answer questions, even if you’re still figuring out dates.</p></div>
-      <button class="outline-button" data-inquire>Get in touch <span data-icon="message"></span></button>
+      <div><h2>Talk to us</h2><p data-summary-text="contact">We’d love to hear about your plans for Ottawa.</p></div>
+      <button class="outline-button" data-inquire aria-haspopup="dialog" aria-controls="contact-dialog">Contact us <span data-icon="message"></span></button>
     </section>
 
     <section class="section know-section" id="know"><div class="stay-basics"><p><strong>Check-in</strong> after 4:00 PM</p><p><strong>Checkout</strong> before 11:00 AM</p><p><strong>House rules</strong> No smoking or parties. No pets except assistance animals.</p></div><div class="registration">Registration Details <strong>STR-830-322</strong><span>Maximum 9 overnight guests</span></div></section>
   </main>
 
   <footer><div class="wrap footer-inner"><a class="footer-brand" href="#">ottawa oasis<span>Near Mooney’s Bay · Ottawa, Ontario</span></a><div><button class="text-button" id="privacy">Privacy</button><a class="text-button" href="https://www.airbnb.com/rooms/22389523" target="_blank" rel="noopener">View on Airbnb <span data-icon="external"></span></a></div><p>© <span id="year">2026</span> Ottawa Oasis</p></div></footer>
-  <div class="mobile-contact"><div><strong>Ottawa Oasis</strong><span>Call or email us</span></div><button class="primary-button" data-inquire>Get in touch</button></div>
+  <div class="mobile-contact"><div><strong>Ottawa Oasis</strong><span>Call or email us</span></div><button class="primary-button" data-inquire aria-haspopup="dialog" aria-controls="contact-dialog">Contact us</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <dialog id="gallery-dialog" class="gallery-dialog"><div class="dialog-header"><button class="icon-button" data-close aria-label="Close photo gallery"><span data-icon="close"></span></button><h2>Explore Ottawa Oasis</h2><span id="photo-count">31 photos</span></div><div id="gallery-content" class="gallery-content"></div></dialog>
   <dialog id="photo-dialog" class="photo-dialog"><div class="dialog-header"><button class="icon-button" data-close aria-label="Close photo"><span data-icon="close"></span></button><p id="photo-position"></p><button class="text-button" id="back-gallery">All photos</button></div><div class="photo-viewer"><button class="viewer-prev icon-button" id="previous-photo" aria-label="Previous photo"><span data-icon="chevron-left"></span></button><figure><img id="viewer-image" alt=""><figcaption id="viewer-caption"></figcaption></figure><button class="viewer-next icon-button" id="next-photo" aria-label="Next photo"><span data-icon="chevron-right"></span></button></div></dialog>
-  <dialog id="inquiry-dialog" class="content-dialog inquiry-dialog"><div class="dialog-header"><button class="icon-button" data-close aria-label="Close inquiry"><span data-icon="close"></span></button><h2>Let’s plan your stay</h2></div><div class="dialog-body"><div class="direct-contact">
-    <button class="text-button" type="button" id="reveal-contact" aria-controls="contact-links">Show our email and phone number</button>
-    <div id="contact-links" aria-live="polite"></div>
-    <div id="contact-error" role="alert"></div>
-  </div><form id="inquiry-form" method="dialog"><p class="dialog-intro">Or fill in your dates below to draft an email to us.</p><div hidden aria-hidden="true"><label>Website<input type="text" name="website" autocomplete="off" tabindex="-1"></label></div><label>Your name<input name="name" type="text" autocomplete="name" maxlength="100" placeholder="First and last name" required></label><div class="form-date-row"><label>Check-in<input name="checkin" type="date" required></label><label>Checkout<input name="checkout" type="date" required></label></div><label>Guests<select name="guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option><option value="9">9 guests</option></select></label><label>Anything else we should know?<textarea name="message" rows="4" maxlength="3000" placeholder="A little about your visit, questions about our home, or anything your group needs…"></textarea></label><p class="form-error" id="form-error" role="alert"></p><button class="primary-button" type="submit">Prepare inquiry email <span data-icon="mail"></span></button><p class="fine-print">This prepares a draft in your email app. Your inquiry is sent only when you send the email.</p></form><div id="email-ready" hidden><div class="ready-icon"><span data-icon="mail"></span></div><h3>Your email is ready.</h3><p id="inquiry-summary"></p><a id="open-email" class="primary-button">Open my email app <span data-icon="mail"></span></a><button class="outline-button" id="copy-inquiry">Copy inquiry &amp; email address</button><p id="copy-status" role="status"></p><p class="fine-print">No email app configured? Copy the inquiry and paste it into your preferred email service. Nothing has been sent yet.</p><button class="text-button" id="edit-inquiry">Edit my inquiry</button></div></div></dialog>
-  <dialog id="privacy-dialog" class="content-dialog"><div class="dialog-header"><button class="icon-button" data-close aria-label="Close privacy information"><span data-icon="close"></span></button><h2>Your privacy</h2></div><div class="dialog-body"><p>This website uses no advertising cookies, tracking pixels or analytics.</p><p>The inquiry form prepares an email on your device. It doesn’t submit your details to this website or store them on a server. We only receive your email when you send it.</p><p>We use inquiry details to respond to your trip request and arrange your stay. Please don’t include payment information or identity documents in an inquiry.</p><p>Our neighbourhood map is supplied by OpenStreetMap. Loading it connects your browser to OpenStreetMap. GitHub Pages hosts this website and may collect technical information in accordance with its privacy policy.</p><p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener">GitHub privacy statement</a> · <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">OpenStreetMap privacy policy</a></p></div></dialog>
-  <noscript><div class="wrap noscript-note">Please enable JavaScript to browse the full gallery, see our contact details and use our inquiry form. You can also <a href="https://www.airbnb.com/rooms/22389523">view our home and contact us on Airbnb</a>.</div></noscript>
+  <dialog id="contact-dialog" class="content-dialog" aria-labelledby="contact-title" aria-describedby="contact-intro">
+    <div class="dialog-header">
+      <h2 id="contact-title">Talk to us</h2>
+      <button class="icon-button" data-close aria-label="Close contact details"><span data-icon="close"></span></button>
+    </div>
+    <div class="dialog-body">
+      <p id="contact-intro">Give us a call or send us an email about staying at Ottawa Oasis.</p>
+      <div hidden aria-hidden="true"><label>Website<input type="text" name="website" autocomplete="off" tabindex="-1"></label></div>
+      <button class="primary-button" type="button" id="reveal-contact" aria-controls="contact-links" autofocus>Show our contact info</button>
+      <div id="contact-links" aria-live="polite"></div>
+      <div id="contact-error" role="alert"></div>
+    </div>
+  </dialog>
+  <dialog id="privacy-dialog" class="content-dialog"><div class="dialog-header"><button class="icon-button" data-close aria-label="Close privacy information"><span data-icon="close"></span></button><h2>Your privacy</h2></div><div class="dialog-body"><p>This website uses no advertising cookies, tracking pixels or analytics.</p><p>You can call or email us directly. We use the details you share to answer your questions and arrange your stay.</p><p>Our neighbourhood map is supplied by OpenStreetMap. Loading it connects your browser to OpenStreetMap. GitHub Pages hosts this website and may collect technical information in accordance with its privacy policy.</p><p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener">GitHub privacy statement</a> · <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">OpenStreetMap privacy policy</a></p></div></dialog>
+  <noscript><div class="wrap noscript-note">Please enable JavaScript to browse the full gallery and see our contact details. You can also <a href="https://www.airbnb.com/rooms/22389523">view our home and contact us on Airbnb</a>.</div></noscript>
 </body>
 </html>

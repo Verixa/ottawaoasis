@@ -14,9 +14,9 @@ From this directory, run `py -3.12 -m http.server 8765 --bind 127.0.0.1` (or any
 
 ## Content and behavior
 
-- `index.html`: the house summary, six selected extras, neighbourhood map, contact forms and SEO metadata.
+- `index.html`: the house summary, six selected extras, neighbourhood map, contact dialog and SEO metadata.
 - `styles.css`: responsive desktop and mobile layouts.
-- `app.js`: photo viewer, full gallery, date checks, share button and email inquiry preparation.
+- `app.js`: photo viewer, full gallery, share button and direct contact links.
 - `assets/property.json`: all 31 property photos and the six selected highlights.
 - `content/summary.json`: the concise website copy and selected highlights, based on the owner's Airbnb listing.
 - `assets/photo-*.jpg`: the owner’s actual property photographs, downloaded from the public Airbnb listing on December 14, 2026.
@@ -27,9 +27,9 @@ The fuller listing and reviews remain on Airbnb. The website links there for add
 
 ## Contact and privacy
 
-Guests can reveal a clickable email address and phone number without filling out the form. Guests who supply dates can prepare an email draft on their device. They choose whether to send it through their own email app. No form data goes to the site. Forms use `method="dialog"` to avoid submitting details when JavaScript is unavailable.
+Every Contact us button opens the same small dialog. Guests select Show our contact info to reveal clickable email and phone links. The site has no booking form, date picker or email draft step.
 
-The site loads an encrypted static file only on a contact action. The script checks for a trusted event, recent user activation where supported and an empty hidden field. Closing the dialog clears contact links and any prepared draft. These measures deter basic scraping. Anyone who downloads the public code and data can recover both details. Earlier Git history may also expose the email.
+The site loads an encrypted static file only on a contact action. The script checks for a trusted event, recent user activation where supported and an empty hidden field. Closing the dialog clears both contact links. These measures deter basic scraping. Anyone who downloads the public code and data can recover both details. Earlier Git history may also expose the email.
 
 To rotate the contact details, pipe two lines from a private source into `node scripts/pack-contact.mjs`. Supply the email first and the phone in international format (+1 followed by ten digits) second. Commit both `contact.js` and `assets/contact.dat` together. Keep the plain input outside the repository. Web Crypto requires HTTPS or localhost.
 
@@ -53,7 +53,7 @@ DNS inspection on December 14, 2026 found `verixa.ca` using DomainControl namese
 
 `py -3.12 scripts/check-site.py`
 
-Development interaction checks cover gallery navigation and wrapping, nested dialog scroll locking, the six selected highlights, inquiry details, email encoding, clipboard fallback, invalid date rejection, checkout boundaries, privacy, internal anchors and structured data using jsdom. These checks create no booking and send no email. A browser-origin approval gate blocked the original local visual preview; visual browser QA has not been completed.
+Development interaction checks cover gallery navigation and wrapping, nested dialog scroll locking, the six selected highlights, contact reveal and cleanup, privacy, internal anchors and structured data using jsdom. These checks create no booking and send no email. A browser-origin approval gate blocked the original local visual preview; visual browser QA has not been completed.
 
 ## Source refresh helpers
 

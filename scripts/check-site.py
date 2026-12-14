@@ -28,7 +28,9 @@ html=(ROOT/'index.html').read_text(encoding='utf-8')
 parser=Check(); parser.feed(html)
 for anchor in parser.anchors: assert anchor in parser.ids, f'Missing anchor: {anchor}'
 for path in parser.local: assert (ROOT/path).is_file(), f'Missing asset: {path}'
-for form in parser.forms: assert form.get('method')=='dialog', 'Forms must not make a native GET/POST request'
+assert not parser.forms, 'The contact dialog should have no forms'
+assert 'type="date"' not in html and '<select' not in html and '<textarea' not in html
+assert 'contact-dialog' in parser.ids and 'Show our contact info' in html
 data=json.loads((ROOT/'assets/property.json').read_text(encoding='utf-8'))
 assert len(data['photos'])==31
 for photo in data['photos']:
@@ -72,4 +74,4 @@ sources = html + ''.join((ROOT/name).read_text(encoding='utf-8') for name in
 assert not re.search(r'[\w.+-]+@[\w.-]+\.[a-z]{2,}',sources,re.I), 'Remove literal email addresses'
 assert not re.search(r'(?<!\d)(?:\+?1[ .-]?)?\(?[2-9]\d{2}\)?[ .-]?[2-9]\d{2}[ .-]?\d{4}(?!\d)',sources), 'Remove literal phone numbers'
 assert 'atob(' not in sources
-print(f'PASS: concise summary, six highlights, removed excluded copy, {len(parser.ids)} unique IDs, anchors, assets, safe forms, 31 photos, map, sitemap and permit.')
+print(f'PASS: concise summary, six highlights, removed excluded copy, {len(parser.ids)} unique IDs, anchors, assets, form-free contact, 31 photos, map, sitemap and permit.')
