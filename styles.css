@@ -657,19 +657,6 @@ details[open] > summary::after {
   color: var(--muted);
   line-height: 1.8;
 }
-.registration {
-  display: flex;
-  gap: 10px;
-  font-size: 0.75rem;
-  color: var(--muted);
-  border-top: 1px solid var(--line);
-  margin-top: 30px;
-  padding-top: 20px;
-  flex-wrap: wrap;
-}
-.registration span {
-  margin-left: auto;
-}
 .closing {
   padding: 55px 0 60px;
   text-align: center;
@@ -1285,17 +1272,6 @@ dialog::backdrop {
   .know-grid p {
     font-size: 0.875rem;
   }
-  .registration {
-    display: block;
-    line-height: 1.9;
-  }
-  .registration strong {
-    margin-left: 6px;
-  }
-  .registration span {
-    display: block;
-    margin-top: 3px;
-  }
   .closing {
     padding: 40px 0 45px;
   }
@@ -1458,4 +1434,10 @@ dialog::backdrop {
 }
 .stay-basics strong {
   color: var(--ink);
+}
+
+.stay-basics .occupancy {
+  flex-basis: 100%;
+  color: var(--ink);
+  text-wrap: balance;
 }

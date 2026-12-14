@@ -6,19 +6,20 @@ const contactGate = (() => {
   let pending;
   async function load() {
     if (!globalThis.crypto?.subtle) throw new Error("Contact details require a secure, current browser.");
-    const fragments = [[153,210,97,143,132,62,20,63],[182,73,203,123,243,27,244,146],[70,204,247,205,241,85,61,8],[135,239,44,165,42,250,9,229]];
-    const order = [11,10,14,31,17,20,25,0,2,26,24,19,18,4,21,16,12,15,7,23,27,29,28,5,13,8,9,3,6,22,30,1];
+    const fragments = [[136,185,98,160,232,120,142,133],[73,177,39,6,195,230,94,48],[207,66,239,41,202,110,117,254],[70,25,108,129,58,70,83,128]];
+    const order = [10,16,14,11,6,19,9,25,5,20,17,8,22,21,24,1,29,28,31,15,4,13,7,30,12,23,3,27,18,2,0,26];
     const bytes = new Uint8Array(32);
     fragments.flat().forEach((value, i) => { bytes[order[i]] = value ^ ((i * 47 + 173) & 255); });
     const key = await crypto.subtle.importKey("raw", bytes, "AES-GCM", false, ["decrypt"]);
     bytes.fill(0);
-    const response = await fetch("assets/contact.dat", { credentials: "omit" });
+    const response = await fetch("assets/contact.dat", { credentials: "omit", cache: "no-cache" });
     if (!response.ok) throw new Error("Contact details could not load.");
     const payload = new Uint8Array(await response.arrayBuffer());
     const decoded = await crypto.subtle.decrypt({ name: "AES-GCM", iv: payload.slice(0, 12) }, key, payload.slice(12));
     const details = JSON.parse(new TextDecoder().decode(decoded));
     new Uint8Array(decoded).fill(0);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(details.email) || !/^\+1\d{10}$/.test(details.phone)) throw new Error("Contact details are unavailable.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(details.email) || !/^\+1\d{10}$/.test(details.phone) ||
+        !/^[a-zA-Z0-9.]{5,50}$/.test(details.facebook)) throw new Error("Contact details are unavailable.");
     return Object.freeze(details);
   }
   return Object.freeze({

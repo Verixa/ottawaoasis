@@ -27,11 +27,11 @@ The fuller listing and reviews remain on Airbnb. The website links there for add
 
 ## Contact and privacy
 
-Every Contact us button opens the same small dialog. Guests select Show our contact info to reveal clickable email and phone links. The site has no booking form, date picker or email draft step.
+Every Contact us button opens the same small dialog. Guests select Show our contact info to reveal clickable email, phone and Facebook links. The site has no booking form, date picker or email draft step.
 
-The site loads an encrypted static file only on a contact action. The script checks for a trusted event, recent user activation where supported and an empty hidden field. Closing the dialog clears both contact links. These measures deter basic scraping. Anyone who downloads the public code and data can recover both details. Earlier Git history may also expose the email.
+The site loads an encrypted static file only on a contact action. The script checks for a trusted event, recent user activation where supported and an empty hidden field. Closing the dialog clears all three contact links. These measures deter basic scraping. Anyone who downloads the public code and data can recover those details. Earlier Git history may also expose the email.
 
-To rotate the contact details, pipe two lines from a private source into `node scripts/pack-contact.mjs`. Supply the email first and the phone in international format (+1 followed by ten digits) second. Commit both `contact.js` and `assets/contact.dat` together. Keep the plain input outside the repository. Web Crypto requires HTTPS or localhost.
+To rotate the contact details, pipe three lines from a private source into `node scripts/pack-contact.mjs`. Supply the email, the phone (+1 followed by ten digits) and the Facebook username, in that order. Commit both `contact.js` and `assets/contact.dat` together. Keep the plain input outside the repository. Web Crypto requires HTTPS or localhost.
 
 The OpenStreetMap embed and GitHub hosting make their normal network requests. The Privacy dialog explains these external services.
 

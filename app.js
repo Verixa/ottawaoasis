@@ -199,7 +199,7 @@ async function revealContact(event) {
   revealButton.disabled = true;
   contactMessage.textContent = "";
   try {
-    const { email, phone } = await contactGate.details(event, contactTrap.value);
+    const { email, phone, facebook } = await contactGate.details(event, contactTrap.value);
     if (!contactDialog.open || session !== dialogSession) return;
     const mail = document.createElement("a");
     mail.href = `mailto:${email}`;
@@ -209,7 +209,12 @@ async function revealContact(event) {
     call.href = `tel:${phone}`;
     call.textContent = phone.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, "($1) $2-$3");
     call.setAttribute("aria-label", "Call us at " + call.textContent);
-    contactLinks.replaceChildren(mail, call);
+    const profile = document.createElement("a");
+    profile.href = "https://www.facebook.com/" + facebook;
+    profile.textContent = "Find us on Facebook";
+    profile.target = "_blank";
+    profile.rel = "noopener noreferrer";
+    contactLinks.replaceChildren(mail, call, profile);
     revealButton.hidden = true;
     mail.focus({ preventScroll: true });
   } catch (error) {

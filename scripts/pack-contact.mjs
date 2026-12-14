@@ -1,19 +1,20 @@
 // Static-site obfuscation only: all key material is public. This is not a secret store.
-// Read both contact details from stdin so it never appears in this helper's source or arguments.
+// Read the contacts from stdin to avoid putting them in source or arguments.
 import { randomBytes, randomInt, createCipheriv } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve, dirname } from "node:path";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const [email, phone, ...extra] = readFileSync(0, "utf8").trim().split(/\r?\n/);
-if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^\+1\d{10}$/.test(phone) || extra.length) {
-  throw new Error("Provide an email and a +1 phone number on separate lines via stdin.");
+const [email, phone, facebook, ...extra] = readFileSync(0, "utf8").trim().split(/\r?\n/);
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^\+1\d{10}$/.test(phone) ||
+    !/^[a-zA-Z0-9.]{5,50}$/.test(facebook) || extra.length) {
+  throw new Error("Provide an email, a +1 phone number and a Facebook username on separate lines via stdin.");
 }
 const key = randomBytes(32);
 const iv = randomBytes(12);
 const cipher = createCipheriv("aes-256-gcm", key, iv);
-const ciphertext = Buffer.concat([cipher.update(JSON.stringify({ email, phone }), "utf8"), cipher.final()]);
+const ciphertext = Buffer.concat([cipher.update(JSON.stringify({ email, phone, facebook }), "utf8"), cipher.final()]);
 writeFileSync(resolve(root, "assets/contact.dat"), Buffer.concat([iv, ciphertext, cipher.getAuthTag()]));
 const order = Array.from({ length: 32 }, (_, i) => i);
 for (let i = order.length - 1; i > 0; i--) {
@@ -36,13 +37,14 @@ const contactGate = (() => {
     fragments.flat().forEach((value, i) => { bytes[order[i]] = value ^ ((i * 47 + 173) & 255); });
     const key = await crypto.subtle.importKey("raw", bytes, "AES-GCM", false, ["decrypt"]);
     bytes.fill(0);
-    const response = await fetch("assets/contact.dat", { credentials: "omit" });
+    const response = await fetch("assets/contact.dat", { credentials: "omit", cache: "no-cache" });
     if (!response.ok) throw new Error("Contact details could not load.");
     const payload = new Uint8Array(await response.arrayBuffer());
     const decoded = await crypto.subtle.decrypt({ name: "AES-GCM", iv: payload.slice(0, 12) }, key, payload.slice(12));
     const details = JSON.parse(new TextDecoder().decode(decoded));
     new Uint8Array(decoded).fill(0);
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(details.email) || !/^\\+1\\d{10}$/.test(details.phone)) throw new Error("Contact details are unavailable.");
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(details.email) || !/^\\+1\\d{10}$/.test(details.phone) ||
+        !/^[a-zA-Z0-9.]{5,50}$/.test(details.facebook)) throw new Error("Contact details are unavailable.");
     return Object.freeze(details);
   }
   return Object.freeze({

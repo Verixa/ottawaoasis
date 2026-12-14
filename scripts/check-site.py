@@ -22,7 +22,7 @@ class Check(HTMLParser):
         for key in ['src','href']:
             value=a.get(key,'')
             if value.startswith('#') and len(value)>1: self.anchors.append(value[1:])
-            elif value and not value.startswith(('http:','https:','mailto:','data:','#')): self.local.append(value)
+            elif value and not value.startswith(('http:','https:','mailto:','data:','#')): self.local.append(urlsplit(value).path)
 
 html=(ROOT/'index.html').read_text(encoding='utf-8')
 parser=Check(); parser.feed(html)
@@ -61,10 +61,13 @@ assert 'postalCode' not in html, 'Do not publish a full postcode in structured d
 assert 'amenities-dialog' not in html
 ET.parse(ROOT/'sitemap.xml')
 assert (ROOT/'.nojekyll').is_file()
-assert 'STR-830-322' in html and 'Maximum 9 overnight guests' in html
+assert 'Registration Details' not in html
+assert 'ottawa oasis' not in html and html.count('>Ottawa Oasis<span') == 2
+assert 'STR-830-322' in html.split('<body>')[1] and 'Maximum 9 overnight guests' in html
+assert 'facebook.com/' not in html
 assert f'<title>{summary["title"]}</title>' in html and f'<h1>{summary["title"]}</h1>' in html
 assert f'property="og:title" content="{summary["title"]}"' in html
-assert html.index('<script src="contact.js" defer>') < html.index('<script src="app.js" defer>')
+assert re.findall(r'<script src="([^"?]+)(?:\?[^"]+)?" defer>', html) == ['contact.js', 'app.js']
 assert (ROOT/'assets/contact.dat').stat().st_size > 28
 assert {'contact-links','reveal-contact','contact-error'} <= parser.ids
 assert 'name="website" autocomplete="off" tabindex="-1"' in html
@@ -73,5 +76,6 @@ sources = html + ''.join((ROOT/name).read_text(encoding='utf-8') for name in
     ['contact.js','app.js','assets/property.json','content/summary.json','scripts/pack-contact.mjs'])
 assert not re.search(r'[\w.+-]+@[\w.-]+\.[a-z]{2,}',sources,re.I), 'Remove literal email addresses'
 assert not re.search(r'(?<!\d)(?:\+?1[ .-]?)?\(?[2-9]\d{2}\)?[ .-]?[2-9]\d{2}[ .-]?\d{4}(?!\d)',sources), 'Remove literal phone numbers'
+assert not re.search(r'facebook\.com/[a-zA-Z0-9.]',sources), 'Keep the profile behind the reveal button'
 assert 'atob(' not in sources
 print(f'PASS: concise summary, six highlights, removed excluded copy, {len(parser.ids)} unique IDs, anchors, assets, form-free contact, 31 photos, map, sitemap and permit.')
