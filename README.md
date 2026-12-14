@@ -4,7 +4,7 @@ A short, independent contact website for our family bungalow near Mooney’s Bay
 
 ## Website
 
-https://verixa.github.io/ottawaoasis/
+https://ottawaoasis.verixa.ca/
 
 Publishing source: the `main` branch, repository root. `.nojekyll` disables Jekyll processing. GitHub deploys changes pushed to `main`. The owner requests direct pushes to `main`, without pull requests.
 
@@ -36,17 +36,15 @@ To rotate the contact details, pipe three lines from a private source into `node
 
 The Google Maps embed and GitHub hosting make their normal network requests. The Privacy dialog explains these external services.
 
-## Custom subdomain: ottawaoasis.verixa.ca
+## Custom domain
 
-The site currently uses its working GitHub Pages URL. To connect the proposed subdomain:
+The site is configured for https://ottawaoasis.verixa.ca/. GitHub Pages serves the files. GoDaddy manages DNS for verixa.ca.
 
-1. At the DNS provider for `verixa.ca`, add a **CNAME** record with host `ottawaoasis`, target `verixa.github.io`, and a normal/default TTL. The target must not include `/ottawaoasis/`.
-2. In this repository’s **Settings → Pages → Custom domain**, set `ottawaoasis.verixa.ca` and save. This adds a `CNAME` file. Do this only when the DNS record exists so the working Pages URL is not redirected to an unconfigured hostname.
-3. Once GitHub provisions the certificate, enable **Enforce HTTPS**.
-4. Run `py -3.12 scripts/set-site-url.py https://ottawaoasis.verixa.ca/`, commit the metadata updates and push them.
-5. Verify the site and submit its sitemap in Google Search Console. Google indexing and ranking are not guaranteed.
+The DNS record is CNAME, name ottawaoasis, value verixa.github.io. Use the default TTL. Configure the domain on GitHub Pages before publishing the DNS record. Keep the root CNAME file set to ottawaoasis.verixa.ca.
 
-DNS inspection on December 14, 2026 found `verixa.ca` using DomainControl nameservers and no existing record for `ottawaoasis.verixa.ca`. No DNS changes have been made by this project.
+After DNS resolves, GitHub provisions the HTTPS certificate. Enable Enforce HTTPS once the certificate is available. The contact reveal requires HTTPS.
+
+To change the site URL, run the set-site-url.py helper after configuring the new domain. It updates canonical, social, schema and sitemap URLs. Google indexing and ranking are not guaranteed.
 
 ## Checks
 

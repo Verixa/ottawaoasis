@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://verixa.github.io/ottawaoasis/sitemap.xml
+Sitemap: https://ottawaoasis.verixa.ca/sitemap.xml
