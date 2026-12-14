@@ -32,22 +32,25 @@ assert len(data['photos'])==31
 for photo in data['photos']:
     assert (ROOT/photo['file']).stat().st_size>1000
     assert photo['caption']
-assert sum(len(g['items']) for g in data['amenities'])==65
-listing=json.loads((ROOT/'content/listing.json').read_text(encoding='utf-8'))
-assert data['amenities']==listing['amenities'], 'Amenity wording differs from source listing'
-assert data['not_included']==listing['not_included']
+summary=json.loads((ROOT/'content/summary.json').read_text(encoding='utf-8'))
+assert len(data['highlights'])==6
+assert data['highlights']==summary['highlights']
+assert 'amenities' not in data and 'not_included' not in data
+assert not re.search(r'\bpool\b|price\s+negotiable',html+json.dumps(data)+json.dumps(summary),re.I)
 class PlainText(HTMLParser):
     def __init__(self): super().__init__(convert_charrefs=True); self.parts=[]
     def handle_data(self, value): self.parts.append(value)
     def handle_starttag(self, tag, attrs):
         if tag=='br': self.parts.append(' ')
-for field in ['description','the_space','guest_access','neighborhood','host_bio','additional_rules']:
-    match=re.search(r'<p data-listing-text="'+field+r'">(.*?)</p>',html,re.S)
-    assert match, f'Missing original listing section: {field}'
+for field in ['description','home_note','neighborhood','hosts']:
+    match=re.search(r'<p data-summary-text="'+field+r'">(.*?)</p>',html,re.S)
+    assert match, f'Missing summary section: {field}'
     text=PlainText(); text.feed(match.group(1))
-    assert ' '.join(''.join(text.parts).split())==' '.join(listing[field].split()), f'Rewritten listing text: {field}'
+    assert ' '.join(''.join(text.parts).split())==' '.join(summary[field].split()), f'Summary differs from approved content: {field}'
+assert 'openstreetmap.org/export/embed.html' in html
+assert 'amenities-dialog' not in html
 ET.parse(ROOT/'sitemap.xml')
 assert (ROOT/'.nojekyll').is_file()
 assert 'STR-830-322' in html and 'Maximum 9 overnight guests' in html
 assert 'markoueis@gmail.com' not in html
-print(f'PASS: original listing wording in six sections, exact amenity text, {len(parser.ids)} unique IDs, anchors, assets, safe forms, 31 photos, sitemap and permit.')
+print(f'PASS: concise summary, six highlights, removed excluded copy, {len(parser.ids)} unique IDs, anchors, assets, safe forms, 31 photos, map, sitemap and permit.')

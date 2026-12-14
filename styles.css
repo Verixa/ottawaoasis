@@ -1777,3 +1777,22 @@ select {
 .guest-field select {
   font-size: 1rem;
 }
+.stay-basics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  color: var(--muted);
+  font-size: .875rem;
+}
+.stay-basics strong {
+  color: var(--ink);
+}
+.inquiry-dialog .direct-email {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+  margin-bottom: 24px;
+}
+.inquiry-dialog .direct-email summary {
+  font-size: .9375rem;
+}

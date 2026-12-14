@@ -126,285 +126,30 @@
       "file": "assets/photo-31.jpg"
     }
   ],
-  "amenities": [
+  "highlights": [
     {
-      "category": "Scenic views",
-      "items": [
-        {
-          "name": "Pool view"
-        }
-      ]
+      "icon": "tv",
+      "name": "75-inch TV & streaming"
     },
     {
-      "category": "Bathroom",
-      "items": [
-        {
-          "name": "Bathtub"
-        },
-        {
-          "name": "Hair dryer"
-        },
-        {
-          "name": "Shampoo"
-        },
-        {
-          "name": "Conditioner"
-        },
-        {
-          "name": "Body soap"
-        },
-        {
-          "name": "Hot water"
-        }
-      ]
+      "icon": "fire",
+      "name": "Wood-burning fireplace"
     },
     {
-      "category": "Bedroom and laundry",
-      "items": [
-        {
-          "name": "Free washer – In unit"
-        },
-        {
-          "name": "Free dryer – In unit"
-        },
-        {
-          "name": "Essentials",
-          "description": "Towels, bed sheets, soap, and toilet paper"
-        },
-        {
-          "name": "Hangers"
-        },
-        {
-          "name": "Bed linens"
-        },
-        {
-          "name": "Extra pillows and blankets"
-        },
-        {
-          "name": "Room-darkening shades"
-        },
-        {
-          "name": "Iron"
-        }
-      ]
+      "icon": "game",
+      "name": "Foosball"
     },
     {
-      "category": "Entertainment",
-      "items": [
-        {
-          "name": "Ethernet connection"
-        },
-        {
-          "name": "75-inch HDTV with Roku, Netflix, Amazon Prime Video"
-        },
-        {
-          "name": "Piano"
-        },
-        {
-          "name": "Game console"
-        },
-        {
-          "name": "Exercise equipment"
-        }
-      ]
+      "icon": "piano",
+      "name": "Piano"
     },
     {
-      "category": "Family",
-      "items": [
-        {
-          "name": "Pack ’n play / Travel crib"
-        },
-        {
-          "name": "Children’s books and toys"
-        },
-        {
-          "name": "High chair"
-        },
-        {
-          "name": "Children’s dinnerware"
-        },
-        {
-          "name": "Changing table"
-        }
-      ]
+      "icon": "game",
+      "name": "Game console"
     },
     {
-      "category": "Heating and cooling",
-      "items": [
-        {
-          "name": "Central air conditioning"
-        },
-        {
-          "name": "Indoor fireplace: wood-burning"
-        },
-        {
-          "name": "Ceiling fan"
-        },
-        {
-          "name": "Portable fans"
-        },
-        {
-          "name": "Central heating"
-        }
-      ]
-    },
-    {
-      "category": "Home safety",
-      "items": [
-        {
-          "name": "Smoke alarm"
-        },
-        {
-          "name": "Carbon monoxide alarm"
-        },
-        {
-          "name": "Fire extinguisher"
-        },
-        {
-          "name": "First aid kit"
-        }
-      ]
-    },
-    {
-      "category": "Internet and office",
-      "items": [
-        {
-          "name": "Fast wifi – 86 Mbps",
-          "description": "Verified by speed test. Stream 4K videos and join video calls on multiple devices."
-        },
-        {
-          "name": "Dedicated workspace",
-          "description": "In a common space"
-        }
-      ]
-    },
-    {
-      "category": "Kitchen and dining",
-      "items": [
-        {
-          "name": "Kitchen",
-          "description": "Space where guests can cook their own meals"
-        },
-        {
-          "name": "Refrigerator"
-        },
-        {
-          "name": "Microwave"
-        },
-        {
-          "name": "Cooking basics",
-          "description": "Pots and pans, oil, salt, and pepper"
-        },
-        {
-          "name": "Dishes and silverware",
-          "description": "Plates, bowls, cups, cutlery, and other utensils"
-        },
-        {
-          "name": "Freezer"
-        },
-        {
-          "name": "Dishwasher"
-        },
-        {
-          "name": "Electric stove"
-        },
-        {
-          "name": "Oven"
-        },
-        {
-          "name": "Hot water kettle"
-        },
-        {
-          "name": "Coffee maker: Keurig coffee machine"
-        },
-        {
-          "name": "Wine glasses"
-        },
-        {
-          "name": "Toaster"
-        },
-        {
-          "name": "Baking sheet"
-        },
-        {
-          "name": "Blender"
-        },
-        {
-          "name": "Barbecue utensils",
-          "description": "Fuel and utensils used for grilling food"
-        },
-        {
-          "name": "Coffee"
-        }
-      ]
-    },
-    {
-      "category": "Location features",
-      "items": [
-        {
-          "name": "Private entrance",
-          "description": "Separate street or building entrance"
-        }
-      ]
-    },
-    {
-      "category": "Outdoor",
-      "items": [
-        {
-          "name": "Private patio or balcony"
-        },
-        {
-          "name": "Private backyard – Fully fenced",
-          "description": "An open space on the property usually covered in grass"
-        },
-        {
-          "name": "Outdoor furniture"
-        },
-        {
-          "name": "Outdoor dining area"
-        },
-        {
-          "name": "BBQ grill"
-        }
-      ]
-    },
-    {
-      "category": "Parking and facilities",
-      "items": [
-        {
-          "name": "Free carport on premises – 2 spaces"
-        },
-        {
-          "name": "Free street parking"
-        },
-        {
-          "name": "Private outdoor pool – available seasonally, open 24 hours, heated, pool cover",
-          "description": "Available from May to Sep"
-        },
-        {
-          "name": "Single level home",
-          "description": "No stairs in home"
-        }
-      ]
-    },
-    {
-      "category": "Services",
-      "items": [
-        {
-          "name": "Self check-in"
-        },
-        {
-          "name": "Keypad",
-          "description": "Check yourself into the home with a door code"
-        }
-      ]
-    }
-  ],
-  "not_included": [
-    {
-      "name": "Exterior security cameras on property",
-      "available": false,
-      "source_text": "Unavailable: Exterior security cameras on propertyExterior security cameras on property"
+      "icon": "family",
+      "name": "Children’s books & toys"
     }
   ]
 }

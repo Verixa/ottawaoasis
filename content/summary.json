@@ -1,0 +1,17 @@
+{
+  "source_url": "https://www.airbnb.com/rooms/22389523",
+  "title": "Ottawa Oasis | Spacious bungalow near Mooney’s Bay",
+  "meta_description": "A spacious family bungalow near Mooney’s Bay in Ottawa, Ontario. Four bedrooms, up to nine guests. Contact Mark and Kimberley directly about your stay.",
+  "description": "Spacious bungalow in an excellent location, walking distance from Mooney’s Bay and minutes from downtown. Modern, renovated kitchen and bathrooms, with three living rooms and four bedrooms across the main floor and basement.",
+  "home_note": "This is our main house, so it should feel like a home away from home.",
+  "neighborhood": "Very quiet neighborhood with almost zero traffic since we are on a crescent. Walking distance from Mooney's bay (park and bay). 5 minute drive to south keys where there are all kinds of stores.",
+  "hosts": "We’re Mark and Kimberley. This is our main home. Get in touch to ask about your dates or the house.",
+  "highlights": [
+    { "icon": "tv", "name": "75-inch TV & streaming" },
+    { "icon": "fire", "name": "Wood-burning fireplace" },
+    { "icon": "game", "name": "Foosball" },
+    { "icon": "piano", "name": "Piano" },
+    { "icon": "game", "name": "Game console" },
+    { "icon": "family", "name": "Children’s books & toys" }
+  ]
+}

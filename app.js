@@ -8,7 +8,6 @@ const paths = {
   share: "M12 16V3m-5 5 5-5 5 5M5 13v8h14v-8",
   grid: "M3 3h6v6H3ZM15 3h6v6h-6ZM3 15h6v6H3ZM15 15h6v6h-6Z",
   external: "M14 3h7v7m0-7L10 14M10 4H4v16h16v-6",
-  pool: "M3 20c2-3 4 3 6 0s4 3 6 0 4 3 6 0M3 16c2-3 4 3 6 0s4 3 6 0 4 3 6 0M7 13V5a2 2 0 0 1 4 0m3 8V5a2 2 0 0 1 4 0M7 7h7M7 11h7",
   leaf: "M20 3C8 2 3 8 5 15s15 5 15-12ZM4 21l11-11M9 16l-1-5m4 2 5 1",
   key: "M8 14a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm4-1 9 9m-5-5 3-3m-6 0 3-3M7 8h.01",
   family:
@@ -16,6 +15,9 @@ const paths = {
   wifi: "M2 8a17 17 0 0 1 20 0M5 12a12 12 0 0 1 14 0m-10 4a6 6 0 0 1 6 0m-3 4h.01",
   kitchen: "M4 3v7a3 3 0 0 0 6 0V3M7 3v18M19 3c-4 2-5 7-4 10h4V3Zm0 10v8",
   car: "M5 6h14l2 7H3l2-7Zm-2 7v6h18v-6M5 19v2m14-2v2M6 16h2m8 0h2",
+  fire: "M12 2c2 5-2 6 1 9 2-1 3-3 3-5 6 7 5 15-4 16-9-1-10-8-5-14 0 4 1 5 2 6-1-5 3-7 3-12Z",
+  game: "M7 7h10c3 0 5 9 4 11s-4 1-6-2H9c-2 3-5 4-6 2S4 7 7 7ZM6 11h4m-2-2v4m8-2h.01m2 2h.01",
+  piano: "M3 5h18v14H3ZM7 5v9h3V5m4 0v9h3V5M8 14v5m8-5v5",
   tv: "M2 5h20v13H2ZM8 22h8m-4-4v4",
   desk: "M3 10h18M5 10v11m14-11v11M7 3h10v7M8 15h8",
   wash: "M4 2h16v20H4ZM4 7h16M7 4.5h.01M10 4.5h.01M12 19a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm-4-5c3-3 5 3 8 0",
@@ -182,45 +184,6 @@ photoDialog.addEventListener("keydown", (e) => {
 document.querySelector("#back-gallery").addEventListener("click", () => {
   photoDialog.close();
   openGallery();
-});
-
-let amenitiesBuilt = false;
-document.querySelector("#all-amenities").addEventListener("click", async () => {
-  try {
-    const data = await property;
-    if (!amenitiesBuilt) {
-      const fragment = document.createDocumentFragment();
-      const categories = [...data.amenities];
-      if (data.not_included?.length) {
-        categories.push({ category: "Not included", unavailable: true, items: data.not_included });
-      }
-      categories.forEach((category) => {
-        const group = document.createElement("section");
-        group.className = "amenity-category";
-        if (category.unavailable) group.dataset.unavailable = "true";
-        const heading = document.createElement("h3");
-        heading.textContent = category.category;
-        const ul = document.createElement("ul");
-        category.items.forEach((item) => {
-          const li = document.createElement("li");
-          li.textContent = item.name;
-          if (item.description) {
-            const detail = document.createElement("small");
-            detail.textContent = item.description;
-            li.append(detail);
-          }
-          ul.append(li);
-        });
-        group.append(heading, ul);
-        fragment.append(group);
-      });
-      document.querySelector("#amenities-content").append(fragment);
-      amenitiesBuilt = true;
-    }
-    openDialog(document.querySelector("#amenities-dialog"));
-  } catch {
-    toast("The amenity list couldn’t load. Please refresh and try again.");
-  }
 });
 
 // Modest protection from basic address harvesters, not a secret or security boundary.
