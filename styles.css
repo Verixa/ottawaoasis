@@ -339,38 +339,6 @@ select:focus {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.host-line {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 27px;
-  padding-top: 25px;
-  border-top: 1px solid var(--line);
-}
-.host-line strong {
-  font-size: 0.9375rem;
-}
-.host-line p {
-  font-size: 0.875rem;
-  color: var(--muted);
-  margin-top: 3px;
-}
-.avatar {
-  background: #f5edec;
-  border: 1px solid #ebdedc;
-  border-radius: 50%;
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: Georgia, serif;
-  font-size: 1.3rem;
-}
-.avatar span {
-  font-size: 0.625rem;
-  margin-top: 8px;
-}
 .highlights {
   display: flex;
   flex-direction: column;
@@ -394,15 +362,6 @@ select:focus {
 }
 .small-kicker {
   margin-bottom: 13px;
-}
-.about h2 {
-  font-size: 1.8rem;
-  line-height: 1.28;
-  margin-bottom: 20px;
-}
-.about > p {
-  margin-top: 16px;
-  font-size: 1rem;
 }
 details {
   margin-top: 24px;
@@ -504,24 +463,8 @@ details[open] > summary::after {
   position: sticky;
   top: 24px;
 }
-.inquiry-kicker {
-  font-size: 0.6875rem;
-  letter-spacing: 1.4px;
-  color: var(--muted);
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-.coral-dot {
-  width: 7px;
-  height: 7px;
-  background: var(--coral);
-  border-radius: 50%;
-}
 .inquiry-card h2 {
   font-size: 1.8rem;
-  margin-top: 14px;
   letter-spacing: -0.6px;
   line-height: 1.19;
 }
@@ -609,32 +552,15 @@ details[open] > summary::after {
   width: 100%;
   margin-top: 17px;
 }
-.no-charge {
-  text-align: center;
-  font-size: 0.75rem;
-  color: var(--muted);
-  margin-top: 13px;
-}
 .card-divider {
   height: 1px;
   background: var(--line);
   margin: 21px 0;
 }
-.personal-contact {
+.quick-contact {
   display: flex;
-  align-items: center;
-  gap: 13px;
-}
-.personal-contact > span {
-  color: var(--coral-dark);
-}
-.personal-contact p {
-  font-size: 0.8125rem;
-  color: var(--muted);
-  line-height: 1.6;
-}
-.personal-contact strong {
-  color: #333;
+  margin: 16px auto 0;
+  min-height: 36px;
 }
 .airbnb-link {
   font-size: 0.8125rem;
@@ -765,48 +691,21 @@ details[open] > summary::after {
   color: var(--muted);
   margin-top: 3px;
 }
-.hosts-section {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 65px;
-  padding: 45px 0;
-}
-.host-intro {
+.contact-section {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 20px;
 }
-.host-avatar {
-  width: 90px;
-  height: 90px;
-  background: #f7e9e8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  flex-shrink: 0;
-  font-family: Georgia, serif;
-  font-size: 2.5rem;
-  color: #724a42;
+.contact-section > div {
+  flex: 1 1 32rem;
+  max-width: 62ch;
 }
-.host-avatar span {
-  font-size: 1rem;
-  margin-top: 20px;
-}
-.host-intro .small-kicker {
-  margin-bottom: 7px;
-}
-.host-intro h2 {
-  font-size: 1.5rem;
-}
-.host-intro p {
-  font-size: 0.875rem;
-  color: var(--muted);
-  margin-top: 8px;
-}
-.host-bio p {
-  font-size: 0.9375rem;
-  margin-bottom: 17px;
+.contact-section p,
+.intro [data-summary-text] {
+  margin-top: 16px;
+  line-height: 1.6;
 }
 .know-section {
   padding: 40px 0 30px;
@@ -1075,6 +974,31 @@ dialog::backdrop {
   font-size: 0.8125rem;
   margin-top: 2px;
 }
+.direct-contact {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+#reveal-contact,
+#contact-links a {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  min-height: 44px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  color: var(--coral-dark);
+}
+#contact-error:not(:empty) {
+  margin-top: 10px;
+  color: #b52440;
+}
+#copy-status:not(:empty) {
+  margin-top: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .dialog-intro {
   font-size: 0.9375rem;
   color: var(--muted);
@@ -1126,18 +1050,6 @@ select {
 }
 #inquiry-form .primary-button {
   width: 100%;
-}
-.direct-email {
-  margin-top: 22px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-}
-.direct-email summary {
-  font-size: 0.8125rem;
-}
-#host-email {
-  overflow-wrap: anywhere;
-  font-size: 0.9375rem;
 }
 .ready-icon {
   color: var(--coral-dark);
@@ -1202,21 +1114,6 @@ select {
   .location-section {
     gap: 40px;
   }
-  .hosts-section {
-    gap: 35px;
-  }
-  .host-intro {
-    align-items: flex-start;
-    gap: 15px;
-  }
-  .host-avatar {
-    width: 70px;
-    height: 70px;
-    font-size: 2rem;
-  }
-  .host-avatar span {
-    font-size: 0.75rem;
-  }
   .amenity-grid {
     grid-template-columns: 1fr;
   }
@@ -1272,10 +1169,6 @@ select {
   .inquiry-card h2 {
     font-size: 1.55rem;
   }
-  .inquiry-kicker {
-    font-size: 0.625rem;
-    letter-spacing: 1px;
-  }
   .date-fields {
     grid-template-columns: 1fr;
   }
@@ -1297,15 +1190,6 @@ select {
   }
   .highlight {
     gap: 14px;
-  }
-  .about h2 {
-    font-size: 1.55rem;
-  }
-  .hosts-section {
-    grid-template-columns: 1fr;
-  }
-  .host-intro {
-    align-items: center;
   }
   .know-grid {
     grid-template-columns: 1fr 1fr;
@@ -1451,10 +1335,6 @@ select {
   .rating-inline {
     font-size: 0.8125rem;
   }
-  .host-line {
-    margin-top: 23px;
-    padding-top: 22px;
-  }
   .highlights {
     gap: 24px;
   }
@@ -1467,12 +1347,6 @@ select {
   }
   .highlight p {
     font-size: 0.875rem;
-  }
-  .about h2 {
-    font-size: 1.7rem;
-  }
-  .about > p {
-    font-size: 0.9375rem;
   }
   .small-kicker {
     font-size: 0.625rem;
@@ -1541,19 +1415,6 @@ select {
     bottom: 20px;
     min-width: 260px;
     padding: 12px 16px;
-  }
-  .host-intro {
-    gap: 15px;
-  }
-  .host-intro h2 {
-    font-size: 1.3rem;
-  }
-  .host-avatar {
-    width: 67px;
-    height: 67px;
-  }
-  .hosts-section {
-    gap: 22px;
   }
   .know-grid {
     grid-template-columns: 1fr;
@@ -1721,9 +1582,6 @@ select {
   .inquiry-dialog .outline-button {
     font-size: 0.875rem;
   }
-  .direct-email summary {
-    font-size: 0.8125rem;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   :root {
@@ -1765,6 +1623,7 @@ select {
 .title-row h1 {
   font-size: clamp(1.75rem, 3vw, 2.15rem);
   letter-spacing: -.8px;
+  text-wrap: balance;
 }
 .date-fields label,
 .guest-field {
@@ -1786,13 +1645,4 @@ select {
 }
 .stay-basics strong {
   color: var(--ink);
-}
-.inquiry-dialog .direct-email {
-  margin-top: 0;
-  padding-top: 0;
-  border-top: 0;
-  margin-bottom: 24px;
-}
-.inquiry-dialog .direct-email summary {
-  font-size: .9375rem;
 }

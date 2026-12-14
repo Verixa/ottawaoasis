@@ -1,6 +1,6 @@
 # Ottawa Oasis
 
-A short, independent contact website for Mark and Kimberley’s family bungalow near Mooney’s Bay in Ottawa, Ontario. Static HTML, CSS and JavaScript, hosted on GitHub Pages. No framework, build step, analytics or payment integration.
+A short, independent contact website for our family bungalow near Mooney’s Bay in Ottawa, Ontario. Static HTML, CSS and JavaScript, hosted on GitHub Pages. No framework, build step, analytics or payment integration.
 
 ## Website
 
@@ -27,9 +27,11 @@ The fuller listing and reviews remain on Airbnb. The website links there for add
 
 ## Contact and privacy
 
-The inquiry dialog offers the direct host email first. Guests can also add their travel dates to prepare an email draft locally. Nothing is sent or submitted to the website. Guests review and send the draft in their email service, or copy the inquiry and host address. Forms fail closed with `method="dialog"` if JavaScript is unavailable. No form service, account, payment provider or server is required.
+Guests can reveal a clickable email address and phone number without filling out the form. Guests who supply dates can prepare an email draft on their device. They choose whether to send it through their own email app. No form data goes to the site. Forms use `method="dialog"` to avoid submitting details when JavaScript is unavailable.
 
-The host email is assembled in JavaScript and displayed only after interaction. This deters basic address scraping; it **does not keep the address secret**. Change `hostEmail()` in `app.js` when a dedicated rental address is available. There are no social profile links until the owners supply actual profile URLs.
+The site loads an encrypted static file only on a contact action. The script checks for a trusted event, recent user activation where supported and an empty hidden field. Closing the dialog clears contact links and any prepared draft. These measures deter basic scraping. Anyone who downloads the public code and data can recover both details. Earlier Git history may also expose the email.
+
+To rotate the contact details, pipe two lines from a private source into `node scripts/pack-contact.mjs`. Supply the email first and the phone in international format (+1 followed by ten digits) second. Commit both `contact.js` and `assets/contact.dat` together. Keep the plain input outside the repository. Web Crypto requires HTTPS or localhost.
 
 The OpenStreetMap embed and GitHub hosting make their normal network requests. The Privacy dialog explains these external services.
 

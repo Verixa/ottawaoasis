@@ -44,7 +44,7 @@ class PlainText(HTMLParser):
     def handle_data(self, value): self.parts.append(value)
     def handle_starttag(self, tag, attrs):
         if tag=='br': self.parts.append(' ')
-for field in ['description','home_note','neighborhood','hosts']:
+for field in ['description','home_note','neighborhood','contact']:
     match=re.search(r'<p data-summary-text="'+field+r'">(.*?)</p>',html,re.S)
     assert match, f'Missing summary section: {field}'
     text=PlainText(); text.feed(match.group(1))
@@ -60,5 +60,16 @@ assert 'amenities-dialog' not in html
 ET.parse(ROOT/'sitemap.xml')
 assert (ROOT/'.nojekyll').is_file()
 assert 'STR-830-322' in html and 'Maximum 9 overnight guests' in html
-assert 'markoueis@gmail.com' not in html
+assert f'<title>{summary["title"]}</title>' in html and f'<h1>{summary["title"]}</h1>' in html
+assert f'property="og:title" content="{summary["title"]}"' in html
+assert html.index('<script src="contact.js" defer>') < html.index('<script src="app.js" defer>')
+assert (ROOT/'assets/contact.dat').stat().st_size > 28
+assert {'contact-links','reveal-contact','contact-error'} <= parser.ids
+assert 'name="website" autocomplete="off" tabindex="-1"' in html
+assert not re.search(r'(?:mailto|tel):',html,re.I)
+sources = html + ''.join((ROOT/name).read_text(encoding='utf-8') for name in
+    ['contact.js','app.js','assets/property.json','content/summary.json','scripts/pack-contact.mjs'])
+assert not re.search(r'[\w.+-]+@[\w.-]+\.[a-z]{2,}',sources,re.I), 'Remove literal email addresses'
+assert not re.search(r'(?<!\d)(?:\+?1[ .-]?)?\(?[2-9]\d{2}\)?[ .-]?[2-9]\d{2}[ .-]?\d{4}(?!\d)',sources), 'Remove literal phone numbers'
+assert 'atob(' not in sources
 print(f'PASS: concise summary, six highlights, removed excluded copy, {len(parser.ids)} unique IDs, anchors, assets, safe forms, 31 photos, map, sitemap and permit.')
