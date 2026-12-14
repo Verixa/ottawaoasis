@@ -1413,22 +1413,3 @@ dialog::backdrop {
   color: var(--ink);
   text-wrap: balance;
 }
-
-.home-details {
-  margin-top: 20px;
-}
-.home-details summary {
-  width: fit-content;
-  padding-block: 10px;
-  color: var(--coral-dark);
-  font-size: 0.9375rem;
-}
-.home-details-body {
-  padding-top: 8px;
-}
-.home-details-body h3 {
-  margin: 20px 0 10px;
-}
-.home-details-body p + p {
-  margin-top: 12px;
-}

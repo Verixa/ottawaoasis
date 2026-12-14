@@ -54,13 +54,6 @@ for field in ['description','home_note','neighborhood','contact']:
 listing=json.loads((ROOT/'content/listing.json').read_text(encoding='utf-8'))
 for summary_key,listing_key in [('description','description'),('home_note','the_space'),('neighborhood','neighborhood')]:
     assert summary[summary_key]==listing[listing_key], f'Original wording changed: {listing_key}'
-for field in ['guest_access','additional_rules','host_bio','getting_around']:
-    match=re.search(r'<div data-listing-text="'+field+r'">(.*?)</div>',html,re.S)
-    assert match, f'Missing original text: {field}'
-    paragraphs=re.findall(r'<p>(.*?)</p>',match.group(1),re.S)
-    text=PlainText()
-    for paragraph in paragraphs: text.feed(paragraph+' ')
-    assert ' '.join(''.join(text.parts).split())==' '.join(listing[field].split()), f'Original wording differs: {field}'
 assert not re.search(r'\bpool\b|price\s+negotiable',json.dumps(listing),re.I)
 assert len(parser.maps)==1
 frame=parser.maps[0]

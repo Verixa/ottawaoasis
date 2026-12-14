@@ -19,10 +19,10 @@ From this directory, run `py -3.12 -m http.server 8765 --bind 127.0.0.1` (or any
 - `app.js`: photo viewer, full gallery, share button and direct contact links.
 - `assets/property.json`: all 31 property photos and the six selected highlights.
 - `content/summary.json`: the visible copy and selected highlights.
-- `content/listing.json`: the original host-written description, space, guest access, neighbourhood, getting around, additional rules and bio, with only the owner's previously requested omissions.
+- `content/listing.json`: the description, space and neighbourhood wording, including the owner's edits.
 - `assets/photo-*.jpg`: the owner’s actual property photographs, downloaded from the public Airbnb listing on December 14, 2026.
 
-The page focuses on reaching us directly. Preserve our original Airbnb wording in the description, space and neighbourhood text. Guest access, getting around, additional rules and the bio are available in Read more about our home. Do not rewrite these passages without an explicit request. The owner generally rents in winter. Keep the description short and the selected extras interesting: the television, fireplace, foosball, piano, game console and children's books and toys. Omit routine toiletries, heating and the full amenities catalog. Preserve the photo gallery and map. Do not add advertised rates or negotiation language.
+The page focuses on reaching us directly. Preserve our original Airbnb wording in the description, space and neighbourhood text. Use the owner's supplied revisions verbatim. The expandable guest access, getting around, additional rules and bio section was removed at the owner's request. The owner generally rents in winter. Keep the description short and the selected extras interesting: the television, fireplace, foosball, piano, game console and children's books and toys. Omit routine toiletries, heating and the full amenities catalog. Preserve the photo gallery and map. Do not add advertised rates or negotiation language.
 
 The fuller listing and reviews remain on Airbnb. The website links there for additional details. The Google Maps embed uses the owner-supplied Riverside Park South neighbourhood view. The postal code in the Google place label belongs to the map selection. Do not use it as the property address. Keep the home’s street address, postal code and exact coordinates off the public site. Keep map controls and attribution unobstructed.
 
@@ -61,5 +61,3 @@ Development interaction checks cover gallery navigation and wrapping, nested dia
 `scripts/import-photos.py` uses an owner-fetched public listing HTML saved locally as `.local/listing.html`. `scripts/prepare-data.py` uses that photo index and the selected highlights in `content/summary.json`. These are optional owner maintenance helpers; they are not needed to serve the site. Raw listing responses and QA dependencies stay in ignored `.local/` and are never published to the repository.
 
 Property facts come from Airbnb listing `22389523` and the owner-supplied expanded amenities saved November 27, 2026. Maximum nine overnight guests. Confirm any changes with the owners before updating the page. Photographs remain the property of their respective rights holders; no open-source licence is granted for them.
-
-The main description, space, guest access, neighbourhood and bio were compared with the public Airbnb page on December 14, 2026. Getting around and additional rules come from the expanded listing response saved that day in ignored local files. Routine amenities and Airbnb-generated summaries are separate from the host-written text and stay out of the narrative.
