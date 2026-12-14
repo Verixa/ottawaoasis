@@ -18,11 +18,12 @@ From this directory, run `py -3.12 -m http.server 8765 --bind 127.0.0.1` (or any
 - `styles.css`: responsive desktop and mobile layouts.
 - `app.js`: photo viewer, full gallery, amenities dialog, date checks, share button and email inquiry preparation.
 - `assets/property.json`: captions for all 31 property photos and 65 supplied amenities.
+- `content/listing.json`: the owner's original listing text, amenity names, descriptions and house rules. Keep this wording verbatim unless the owner asks for an edit.
 - `assets/photo-*.jpg`: the owner’s actual property photographs, downloaded from the public Airbnb listing on December 14, 2026.
 
 The page is inspired by a familiar accommodation listing layout, with original Ottawa Oasis branding. It has no Airbnb logo or claimed Airbnb affiliation. Airbnb ratings link back to the source and show the date checked. No guest testimonials, prices, live availability or booking guarantees are invented.
 
-The pool is described as seasonal; guests must confirm dates. Stairs to the downstairs bedroom are disclosed. The public page shows the neighbourhood, not the exact home address.
+The description, The space, Guest access, neighbourhood text, host bio and additional house rules are reproduced verbatim from the owner's listing. The title and bedroom numbering match the listing. The page keeps the owner's amenity wording, including the pool season, rather than paraphrasing it. The public map shows the neighbourhood, not the exact home address.
 
 ## Contact and privacy
 
@@ -54,6 +55,6 @@ Development interaction checks covered gallery navigation and wrapping, nested d
 
 ## Source refresh helpers
 
-`scripts/import-photos.py` uses an owner-fetched public listing HTML saved locally as `.local/listing.html`. `scripts/prepare-data.py` uses that photo index and the owner’s parent-workspace listing snapshot. These are optional owner maintenance helpers; they are not needed to serve the site. Raw listing responses and QA dependencies stay in ignored `.local/` and are never published to the repository.
+`scripts/import-photos.py` uses an owner-fetched public listing HTML saved locally as `.local/listing.html`. `scripts/prepare-data.py` uses that photo index and `content/listing.json` without rewriting the source text. These are optional owner maintenance helpers; they are not needed to serve the site. Raw listing responses and QA dependencies stay in ignored `.local/` and are never published to the repository.
 
 Property facts come from Airbnb listing `22389523` and the owner-supplied expanded amenities saved November 27, 2026. Host permit: `STR-830-322`; maximum nine overnight guests. Confirm any changes with the owners before updating the page. Photographs remain the property of their respective rights holders; no open-source licence is granted for them.

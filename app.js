@@ -190,9 +190,14 @@ document.querySelector("#all-amenities").addEventListener("click", async () => {
     const data = await property;
     if (!amenitiesBuilt) {
       const fragment = document.createDocumentFragment();
-      data.amenities.forEach((category) => {
+      const categories = [...data.amenities];
+      if (data.not_included?.length) {
+        categories.push({ category: "Not included", unavailable: true, items: data.not_included });
+      }
+      categories.forEach((category) => {
         const group = document.createElement("section");
         group.className = "amenity-category";
+        if (category.unavailable) group.dataset.unavailable = "true";
         const heading = document.createElement("h3");
         heading.textContent = category.category;
         const ul = document.createElement("ul");

@@ -1735,6 +1735,37 @@ select {
 }
 
 /* Keep booking dates and field labels readable at compact sizes. */
+.about h3 {
+  margin-top: 26px;
+}
+.location-copy h3 {
+  margin-top: 22px;
+}
+.house-rules {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.8;
+}
+.house-rules li + li {
+  margin-top: 5px;
+}
+.additional-rules {
+  margin-top: 28px;
+}
+.additional-rules p {
+  margin-top: 12px;
+  font-size: .9375rem;
+}
+.title-row {
+  align-items: flex-start;
+  gap: 20px;
+}
+.title-row h1 {
+  font-size: clamp(1.75rem, 3vw, 2.15rem);
+  letter-spacing: -.8px;
+}
 .date-fields label,
 .guest-field {
   font-size: 0.875rem;

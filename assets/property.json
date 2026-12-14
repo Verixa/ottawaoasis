@@ -2,11 +2,11 @@
   "name": "Ottawa Oasis",
   "photos": [
     {
-      "caption": "Renovated kitchen with island seating",
+      "caption": "Photo 1",
       "file": "assets/photo-01.jpg"
     },
     {
-      "caption": "Open-plan kitchen and dining space",
+      "caption": "Photo 2",
       "file": "assets/photo-02.jpg"
     },
     {
@@ -14,7 +14,7 @@
       "file": "assets/photo-03.jpg"
     },
     {
-      "caption": "Kitchen with stainless steel appliances",
+      "caption": "Photo 4",
       "file": "assets/photo-04.jpg"
     },
     {
@@ -378,12 +378,12 @@
           "name": "Free street parking"
         },
         {
-          "name": "Private heated outdoor pool",
-          "description": "Seasonal, with a pool cover. Please confirm opening dates with your hosts."
+          "name": "Private outdoor pool – available seasonally, open 24 hours, heated, pool cover",
+          "description": "Available from May to Sep"
         },
         {
-          "name": "Main-floor bedrooms and living spaces",
-          "description": "An additional bedroom and living area are downstairs, accessed by stairs."
+          "name": "Single level home",
+          "description": "No stairs in home"
         }
       ]
     },
@@ -398,6 +398,13 @@
           "description": "Check yourself into the home with a door code"
         }
       ]
+    }
+  ],
+  "not_included": [
+    {
+      "name": "Exterior security cameras on property",
+      "available": false,
+      "source_text": "Unavailable: Exterior security cameras on propertyExterior security cameras on property"
     }
   ]
 }
