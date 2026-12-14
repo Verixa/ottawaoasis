@@ -1413,3 +1413,12 @@ dialog::backdrop {
   color: var(--ink);
   text-wrap: balance;
 }
+
+.contact-section .contact-name {
+  margin-top: 12px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.contact-name + [data-summary-text] {
+  margin-top: 6px;
+}

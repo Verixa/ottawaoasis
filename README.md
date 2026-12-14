@@ -59,3 +59,12 @@ Development interaction checks cover gallery navigation and wrapping, nested dia
 `scripts/import-photos.py` uses an owner-fetched public listing HTML saved locally as `.local/listing.html`. `scripts/prepare-data.py` uses that photo index and the selected highlights in `content/summary.json`. These are optional owner maintenance helpers; they are not needed to serve the site. Raw listing responses and QA dependencies stay in ignored `.local/` and are never published to the repository.
 
 Property facts come from Airbnb listing `22389523` and the owner-supplied expanded amenities saved November 27, 2026. Maximum nine overnight guests. Confirm any changes with the owners before updating the page. Photographs remain the property of their respective rights holders; no open-source licence is granted for them.
+
+
+## Search visibility
+
+The primary search terms are Ottawa Oasis and Mark Oueis, with supporting context around a four-bedroom vacation rental near Mooney’s Bay in Ottawa. The owner’s chosen page title and original listing wording are preserved. Mark Oueis appears as a short contact label, and WebSite, WebPage, Person and VacationRental structured data describe the same visible content. No hidden keyword blocks, invented reviews, hotel claims or precise property coordinates are added.
+
+The image sitemap exposes all 31 gallery photos to crawlers. Keep it synchronized with the gallery. Its lastmod date reflects the actual page content update, not routine deployments. robots.txt permits crawling the page, scripts needed to render it, and images, while excluding internal content data and maintenance scripts. The social preview has an accurate image size and descriptive text.
+
+Search Console submission remains outstanding because browser access to search.google.com was denied during setup. Once HTTPS works, add or select the URL-prefix property https://ottawaoasis.verixa.ca/, verify ownership with Google’s supplied HTML file or meta tag, submit https://ottawaoasis.verixa.ca/sitemap.xml, and request indexing of the homepage. Do not claim that sitemap publication itself submits a Search Console indexing request. Indexing, rankings, site names and rich-result display are controlled by Google. Vacation-rental rich results have separate eligibility requirements.
