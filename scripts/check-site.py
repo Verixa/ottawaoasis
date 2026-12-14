@@ -18,7 +18,7 @@ class Check(HTMLParser):
             self.ids.add(a['id'])
         if tag=='img': assert 'alt' in a, 'Missing image alt attribute'
         if tag=='form': self.forms.append(a)
-        if tag=='iframe' and 'openstreetmap.org' in a.get('src',''): self.maps.append(a['src'])
+        if tag=='iframe': self.maps.append(a)
         for key in ['src','href']:
             value=a.get(key,'')
             if value.startswith('#') and len(value)>1: self.anchors.append(value[1:])
@@ -51,12 +51,18 @@ for field in ['description','home_note','neighborhood','contact']:
     assert match, f'Missing summary section: {field}'
     text=PlainText(); text.feed(match.group(1))
     assert ' '.join(''.join(text.parts).split())==' '.join(summary[field].split()), f'Summary differs from approved content: {field}'
-assert 'openstreetmap.org/export/embed.html' in html
 assert len(parser.maps)==1
-map_query=parse_qs(urlsplit(parser.maps[0]).query)
-assert 'marker' not in map_query, 'Do not pinpoint the home'
-west,south,east,north=map(float,map_query['bbox'][0].split(','))
-assert east-west>=.025 and north-south>=.02, 'Keep the public map at neighbourhood scale'
+frame=parser.maps[0]
+assert frame['title'] and frame['aria-describedby'] in parser.ids
+assert frame['loading']=='lazy' and 'allowfullscreen' in frame
+assert frame['referrerpolicy']=='strict-origin-when-cross-origin'
+src=urlsplit(frame['src'])
+assert (src.scheme,src.netloc,src.path)==('https','www.google.com','/maps/embed')
+payload,=parse_qs(src.query)['pb']
+# Only the selected Google neighbourhood is approved for public display.
+assert re.findall(r'!1s(0x[^!]+)!2s([^!]+)',payload)==[
+    ('0x4cce061fec9770e5:0x76fbd5aae83d75de','Riverside Park South, Ottawa, ON K1V 8K6')]
+assert 'https://policies.google.com/privacy' in html and 'OpenStreetMap' not in html
 assert 'postalCode' not in html, 'Do not publish a full postcode in structured data'
 assert 'amenities-dialog' not in html
 ET.parse(ROOT/'sitemap.xml')

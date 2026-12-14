@@ -23,7 +23,7 @@ From this directory, run `py -3.12 -m http.server 8765 --bind 127.0.0.1` (or any
 
 The page is a summary focused on reaching the hosts directly. The owner generally rents in winter. Keep the description short and the selected extras interesting: the television, fireplace, foosball, piano, game console and children's books and toys. Omit routine toiletries, heating and the full amenities catalog. Preserve the photo gallery and map. Do not add advertised rates or negotiation language.
 
-The fuller listing and reviews remain on Airbnb. The website links there for additional details. The public map is centered on the general Mooney’s Bay / Riverside Park neighbourhood and spans approximately 2.2 × 2.4 km. Its center is a neighbourhood reference rather than the property location. No property marker, full postal code, street address or exact home coordinates are published. Do not replace this neighbourhood view with a postal-code pin.
+The fuller listing and reviews remain on Airbnb. The website links there for additional details. The Google Maps embed uses the owner-supplied Riverside Park South neighbourhood view. The postal code in the Google place label belongs to the map selection. Do not use it as the property address. Keep the home’s street address, postal code and exact coordinates off the public site. Keep map controls and attribution unobstructed.
 
 ## Contact and privacy
 
@@ -33,7 +33,7 @@ The site loads an encrypted static file only on a contact action. The script che
 
 To rotate the contact details, pipe three lines from a private source into `node scripts/pack-contact.mjs`. Supply the email, the phone (+1 followed by ten digits) and the Facebook username, in that order. Commit both `contact.js` and `assets/contact.dat` together. Keep the plain input outside the repository. Web Crypto requires HTTPS or localhost.
 
-The OpenStreetMap embed and GitHub hosting make their normal network requests. The Privacy dialog explains these external services.
+The Google Maps embed and GitHub hosting make their normal network requests. The Privacy dialog explains these external services.
 
 ## Custom subdomain: ottawaoasis.verixa.ca
 
