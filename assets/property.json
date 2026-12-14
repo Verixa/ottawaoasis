@@ -1,0 +1,403 @@
+{
+  "name": "Ottawa Oasis",
+  "photos": [
+    {
+      "caption": "Renovated kitchen with island seating",
+      "file": "assets/photo-01.jpg"
+    },
+    {
+      "caption": "Open-plan kitchen and dining space",
+      "file": "assets/photo-02.jpg"
+    },
+    {
+      "caption": "Large cozy living room with 75 inch TV",
+      "file": "assets/photo-03.jpg"
+    },
+    {
+      "caption": "Kitchen with stainless steel appliances",
+      "file": "assets/photo-04.jpg"
+    },
+    {
+      "caption": "Bright playroom for the kids to enjoy",
+      "file": "assets/photo-05.jpg"
+    },
+    {
+      "caption": "Read a book by the fire",
+      "file": "assets/photo-06.jpg"
+    },
+    {
+      "caption": "Entry",
+      "file": "assets/photo-07.jpg"
+    },
+    {
+      "caption": "Modern kitchen with everything you need",
+      "file": "assets/photo-08.jpg"
+    },
+    {
+      "caption": "Kitchen",
+      "file": "assets/photo-09.jpg"
+    },
+    {
+      "caption": "Dining area",
+      "file": "assets/photo-10.jpg"
+    },
+    {
+      "caption": "Living Room",
+      "file": "assets/photo-11.jpg"
+    },
+    {
+      "caption": "Living Room",
+      "file": "assets/photo-12.jpg"
+    },
+    {
+      "caption": "Living Room",
+      "file": "assets/photo-13.jpg"
+    },
+    {
+      "caption": "Bathroom 1",
+      "file": "assets/photo-14.jpg"
+    },
+    {
+      "caption": "Bathroom 1",
+      "file": "assets/photo-15.jpg"
+    },
+    {
+      "caption": "Master Bedroom",
+      "file": "assets/photo-16.jpg"
+    },
+    {
+      "caption": "Master Bedroom",
+      "file": "assets/photo-17.jpg"
+    },
+    {
+      "caption": "Bedroom 2",
+      "file": "assets/photo-18.jpg"
+    },
+    {
+      "caption": "Bedroom 2",
+      "file": "assets/photo-19.jpg"
+    },
+    {
+      "caption": "Bedroom 2",
+      "file": "assets/photo-20.jpg"
+    },
+    {
+      "caption": "Bedroom 2",
+      "file": "assets/photo-21.jpg"
+    },
+    {
+      "caption": "Bedroom 2",
+      "file": "assets/photo-22.jpg"
+    },
+    {
+      "caption": "Bedroom 3",
+      "file": "assets/photo-23.jpg"
+    },
+    {
+      "caption": "Wood stove for your pleasure",
+      "file": "assets/photo-24.jpg"
+    },
+    {
+      "caption": "Basement",
+      "file": "assets/photo-25.jpg"
+    },
+    {
+      "caption": "Basement",
+      "file": "assets/photo-26.jpg"
+    },
+    {
+      "caption": "Basement",
+      "file": "assets/photo-27.jpg"
+    },
+    {
+      "caption": "Bedroom 4",
+      "file": "assets/photo-28.jpg"
+    },
+    {
+      "caption": "Backyard in the winter",
+      "file": "assets/photo-29.jpg"
+    },
+    {
+      "caption": "Street view in the summer",
+      "file": "assets/photo-30.jpg"
+    },
+    {
+      "caption": "Brand new basement bathroom",
+      "file": "assets/photo-31.jpg"
+    }
+  ],
+  "amenities": [
+    {
+      "category": "Scenic views",
+      "items": [
+        {
+          "name": "Pool view"
+        }
+      ]
+    },
+    {
+      "category": "Bathroom",
+      "items": [
+        {
+          "name": "Bathtub"
+        },
+        {
+          "name": "Hair dryer"
+        },
+        {
+          "name": "Shampoo"
+        },
+        {
+          "name": "Conditioner"
+        },
+        {
+          "name": "Body soap"
+        },
+        {
+          "name": "Hot water"
+        }
+      ]
+    },
+    {
+      "category": "Bedroom and laundry",
+      "items": [
+        {
+          "name": "Free washer – In unit"
+        },
+        {
+          "name": "Free dryer – In unit"
+        },
+        {
+          "name": "Essentials",
+          "description": "Towels, bed sheets, soap, and toilet paper"
+        },
+        {
+          "name": "Hangers"
+        },
+        {
+          "name": "Bed linens"
+        },
+        {
+          "name": "Extra pillows and blankets"
+        },
+        {
+          "name": "Room-darkening shades"
+        },
+        {
+          "name": "Iron"
+        }
+      ]
+    },
+    {
+      "category": "Entertainment",
+      "items": [
+        {
+          "name": "Ethernet connection"
+        },
+        {
+          "name": "75-inch HDTV with Roku, Netflix, Amazon Prime Video"
+        },
+        {
+          "name": "Piano"
+        },
+        {
+          "name": "Game console"
+        },
+        {
+          "name": "Exercise equipment"
+        }
+      ]
+    },
+    {
+      "category": "Family",
+      "items": [
+        {
+          "name": "Pack ’n play / Travel crib"
+        },
+        {
+          "name": "Children’s books and toys"
+        },
+        {
+          "name": "High chair"
+        },
+        {
+          "name": "Children’s dinnerware"
+        },
+        {
+          "name": "Changing table"
+        }
+      ]
+    },
+    {
+      "category": "Heating and cooling",
+      "items": [
+        {
+          "name": "Central air conditioning"
+        },
+        {
+          "name": "Indoor fireplace: wood-burning"
+        },
+        {
+          "name": "Ceiling fan"
+        },
+        {
+          "name": "Portable fans"
+        },
+        {
+          "name": "Central heating"
+        }
+      ]
+    },
+    {
+      "category": "Home safety",
+      "items": [
+        {
+          "name": "Smoke alarm"
+        },
+        {
+          "name": "Carbon monoxide alarm"
+        },
+        {
+          "name": "Fire extinguisher"
+        },
+        {
+          "name": "First aid kit"
+        }
+      ]
+    },
+    {
+      "category": "Internet and office",
+      "items": [
+        {
+          "name": "Fast wifi – 86 Mbps",
+          "description": "Verified by speed test. Stream 4K videos and join video calls on multiple devices."
+        },
+        {
+          "name": "Dedicated workspace",
+          "description": "In a common space"
+        }
+      ]
+    },
+    {
+      "category": "Kitchen and dining",
+      "items": [
+        {
+          "name": "Kitchen",
+          "description": "Space where guests can cook their own meals"
+        },
+        {
+          "name": "Refrigerator"
+        },
+        {
+          "name": "Microwave"
+        },
+        {
+          "name": "Cooking basics",
+          "description": "Pots and pans, oil, salt, and pepper"
+        },
+        {
+          "name": "Dishes and silverware",
+          "description": "Plates, bowls, cups, cutlery, and other utensils"
+        },
+        {
+          "name": "Freezer"
+        },
+        {
+          "name": "Dishwasher"
+        },
+        {
+          "name": "Electric stove"
+        },
+        {
+          "name": "Oven"
+        },
+        {
+          "name": "Hot water kettle"
+        },
+        {
+          "name": "Coffee maker: Keurig coffee machine"
+        },
+        {
+          "name": "Wine glasses"
+        },
+        {
+          "name": "Toaster"
+        },
+        {
+          "name": "Baking sheet"
+        },
+        {
+          "name": "Blender"
+        },
+        {
+          "name": "Barbecue utensils",
+          "description": "Fuel and utensils used for grilling food"
+        },
+        {
+          "name": "Coffee"
+        }
+      ]
+    },
+    {
+      "category": "Location features",
+      "items": [
+        {
+          "name": "Private entrance",
+          "description": "Separate street or building entrance"
+        }
+      ]
+    },
+    {
+      "category": "Outdoor",
+      "items": [
+        {
+          "name": "Private patio or balcony"
+        },
+        {
+          "name": "Private backyard – Fully fenced",
+          "description": "An open space on the property usually covered in grass"
+        },
+        {
+          "name": "Outdoor furniture"
+        },
+        {
+          "name": "Outdoor dining area"
+        },
+        {
+          "name": "BBQ grill"
+        }
+      ]
+    },
+    {
+      "category": "Parking and facilities",
+      "items": [
+        {
+          "name": "Free carport on premises – 2 spaces"
+        },
+        {
+          "name": "Free street parking"
+        },
+        {
+          "name": "Private heated outdoor pool",
+          "description": "Seasonal, with a pool cover. Please confirm opening dates with your hosts."
+        },
+        {
+          "name": "Main-floor bedrooms and living spaces",
+          "description": "An additional bedroom and living area are downstairs, accessed by stairs."
+        }
+      ]
+    },
+    {
+      "category": "Services",
+      "items": [
+        {
+          "name": "Self check-in"
+        },
+        {
+          "name": "Keypad",
+          "description": "Check yourself into the home with a door code"
+        }
+      ]
+    }
+  ]
+}
